@@ -1,0 +1,299 @@
+/* ===========================================
+   TESTIMONIALS PAGE STYLES
+   Extends assets/css/style.css design system.
+   Uses the same CSS variables, shadows, radius
+   and typography defined in style.css.
+   =========================================== */
+
+/* ===========================================
+   PAGE HERO (Testimonials / breadcrumb banner)
+   =========================================== */
+
+.page-hero {
+    min-height: 320px;
+    height: 320px;
+    padding-top: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-hero .hero-background,
+.page-hero .hero-overlay {
+    display: none;
+}
+
+.page-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    z-index: -2;
+}
+
+.page-hero-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 2px, transparent 2px),
+        radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+    background-size: 42px 42px;
+    background-position: 0 0, 21px 21px;
+    opacity: 0.9;
+}
+
+.page-hero .floating-icon {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.page-hero-content {
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.page-hero-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.8px;
+    margin-bottom: 1rem;
+}
+
+.page-hero-subtitle {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 620px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.8;
+}
+
+.page-hero .breadcrumb-custom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.page-hero .breadcrumb-custom a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.page-hero .breadcrumb-custom a:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.page-hero .breadcrumb-custom i {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.page-hero .breadcrumb-custom span {
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* ===========================================
+   TESTIMONIAL SLIDER ENHANCEMENTS
+   (extends .testimonial-card from style.css)
+   =========================================== */
+
+.testimonial-card {
+    padding-top: 3rem;
+}
+
+.testimonial-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 8px 20px rgba(0, 94, 184, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-card .testimonial-header {
+    text-align: center;
+}
+
+.testimonial-card .stars {
+    display: flex;
+    justify-content: center;
+    gap: 0.2rem;
+}
+
+.testimonial-card .testimonial-author {
+    text-align: center;
+}
+
+.testimonial-card .testimonial-role {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.testimonial-treatment {
+    display: inline-block;
+    background: rgba(0, 184, 169, 0.1);
+    color: var(--accent-teal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    letter-spacing: 0.2px;
+}
+
+/* ===========================================
+   GOOGLE REVIEW STYLE SECTION
+   =========================================== */
+
+.google-reviews-section {
+    background: linear-gradient(135deg, var(--bg-light), var(--white));
+}
+
+.google-review-card {
+    background: var(--white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    height: 100%;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    position: relative;
+}
+
+.google-review-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-10px);
+    border-color: var(--accent-teal);
+}
+
+.google-review-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+
+.google-review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(0, 94, 184, 0.25);
+}
+
+.google-review-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.2rem;
+}
+
+.google-review-verified {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-teal);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.google-review-icon {
+    margin-left: auto;
+    font-size: 1.3rem;
+    color: var(--light-gray);
+}
+
+.google-review-card .stars {
+    color: var(--accent-teal);
+    font-size: 0.95rem;
+    letter-spacing: 0.25rem;
+}
+
+.google-review-text {
+    font-size: 0.96rem;
+    color: var(--gray-text);
+    line-height: 1.8;
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN
+   =========================================== */
+
+@media (max-width: 768px) {
+    .page-hero {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    .page-hero-title {
+        font-size: 1.9rem;
+    }
+
+    .page-hero-subtitle {
+        font-size: 0.92rem;
+    }
+
+    .breadcrumb-custom {
+        font-size: 0.85rem;
+    }
+
+    .testimonial-avatar {
+        width: 56px;
+        height: 56px;
+        font-size: 1.05rem;
+    }
+
+    .google-review-card {
+        padding: 1.6rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-hero {
+        height: 320px;
+        min-height: 320px;
+    }
+
+    .page-hero-title {
+        font-size: 1.5rem;
+    }
+
+    .google-review-header {
+        flex-wrap: wrap;
+    }
+
+    .google-review-icon {
+        margin-left: 0;
+    }
+}

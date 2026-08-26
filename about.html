@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Dr. Ramya's Multispeciality Dental Clinic</title>
+    <meta name="description" content="Learn about Dr. Ramya's Multispeciality Dental Clinic in Coimbatore - our mission, vision, values and commitment to ethical, modern, patient-first dental care.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+
+    <!-- ============================================================
+         FRESH EDITORIAL REDESIGN — light background (unchanged),
+         new visual language: big watermark numerals, a tilted
+         "pinned photograph", a manifesto-style mission/vision,
+         a sticky-note pinboard for values, and clean checklist
+         rows instead of icon-box grids.
+         ============================================================ -->
+    <style>
+        :root{
+            --ab-primary:#0A6EBD;
+            --ab-secondary:#00BFA6;
+            --ab-accent:#4FC3F7;
+            --ab-ink:#0b2540;
+            --ab-muted:#5b7488;
+            --ab-bg:#F7FBFF;
+            --ab-paper:#FFFFFF;
+        }
+
+        body{ background:var(--ab-bg) !important; }
+
+        /* ---------- Shared kicker / heading style ---------- */
+        .ab-kicker{
+            display:inline-flex; align-items:center; gap:.5rem;
+            font-size:.78rem; font-weight:700; letter-spacing:.16em;
+            text-transform:uppercase; color:var(--ab-secondary);
+            margin-bottom:.6rem;
+        }
+        .ab-kicker::before{
+            content:""; width:26px; height:2px; background:var(--ab-secondary); display:inline-block;
+        }
+        .section-heading h2{ font-family:'Poppins',sans-serif; font-weight:800; color:var(--ab-ink) !important; }
+        .heading-line{ background:linear-gradient(90deg, var(--ab-primary), var(--ab-secondary)) !important; height:4px; border-radius:4px; }
+        .section-description{ color:var(--ab-muted) !important; line-height:1.75; }
+
+        .btn-primary{
+            background:var(--ab-primary) !important; border:2px solid var(--ab-primary) !important;
+            border-radius:50px !important; font-weight:600 !important;
+            transition:all .3s ease !important;
+        }
+        .btn-primary:hover{
+            background:transparent !important; color:var(--ab-primary) !important;
+            transform:translateY(-2px) !important;
+        }
+
+        /* ============================================================
+           PAGE HERO — clean, airy, soft blob accents
+           ============================================================ */
+        .page-hero.hero-section{
+            min-height:38vh; display:flex; align-items:center;
+            background:
+                radial-gradient(circle at 15% 30%, rgba(79,195,247,.14), transparent 50%),
+                radial-gradient(circle at 85% 70%, rgba(0,191,166,.12), transparent 50%),
+                var(--ab-bg) !important;
+        }
+        .page-hero-pattern{ display:none !important; }
+        .page-hero-title{
+            font-family:'Poppins',sans-serif; font-weight:800; color:var(--ab-ink) !important;
+        }
+        .breadcrumb-custom, .breadcrumb-custom a{ color:var(--ab-muted) !important; }
+        .breadcrumb-custom a:hover{ color:var(--ab-primary) !important; }
+
+        /* ============================================================
+           ABOUT — editorial split with a pinned photograph
+           ============================================================ */
+        .ab-about{ position:relative; overflow:hidden; }
+        .ab-watermark{
+            position:absolute; top:-40px; left:0; z-index:0;
+            font-family:'Poppins',sans-serif; font-weight:800; font-size:11rem; line-height:1;
+            color:rgba(10,110,189,0.06); user-select:none; pointer-events:none;
+        }
+        .ab-photo-stage{ position:relative; z-index:1; max-width:420px; margin:0 auto; }
+        .ab-photo-accent{
+            position:absolute; inset:18px -18px -18px 18px;
+            background:linear-gradient(135deg, var(--ab-secondary), var(--ab-accent));
+            border-radius:18px; transform:rotate(4deg); z-index:0;
+        }
+        .ab-photo-frame{
+            position:relative; z-index:1;
+            background:var(--ab-paper);
+            padding:.9rem .9rem 3.2rem;
+            border-radius:14px;
+            box-shadow:0 25px 50px rgba(11,37,64,0.18);
+            transform:rotate(-3deg);
+            transition:transform .4s ease;
+        }
+        .ab-photo-frame:hover{ transform:rotate(0deg); }
+        .ab-photo-frame img{
+            width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:6px; display:block;
+        }
+        .ab-photo-caption{
+            position:absolute; bottom:.9rem; left:.9rem; right:.9rem;
+            text-align:center; font-family:'Poppins',sans-serif; font-weight:600;
+            color:var(--ab-ink); font-size:.85rem;
+        }
+        .ab-badge-float{
+            position:absolute; top:-16px; right:-16px; z-index:2;
+            width:78px; height:78px; border-radius:50%;
+            background:var(--ab-primary); color:#fff;
+            display:flex; align-items:center; justify-content:center;
+            flex-direction:column; text-align:center; font-size:.62rem; font-weight:700;
+            box-shadow:0 12px 25px rgba(10,110,189,.35);
+            line-height:1.15;
+        }
+        .ab-badge-float i{ font-size:1.1rem; margin-bottom:.15rem; }
+
+        .ab-pullquote{
+            border-left:4px solid var(--ab-secondary);
+            padding:.3rem 0 .3rem 1.3rem;
+            margin:1.4rem 0;
+            position:relative;
+        }
+        .ab-pullquote i{
+            color:var(--ab-secondary); font-size:1.4rem; display:block; margin-bottom:.3rem;
+        }
+        .ab-pullquote p{
+            font-family:'Poppins',sans-serif; font-weight:600; font-size:1.05rem;
+            color:var(--ab-ink); margin:0; font-style:italic;
+        }
+
+        @media (max-width:991px){
+            .ab-watermark{ font-size:6rem; }
+            .ab-photo-stage{ max-width:320px; margin-bottom:2rem; }
+        }
+
+        /* ============================================================
+           MISSION & VISION — manifesto numerals, no cards
+           ============================================================ */
+        .ab-manifesto{ position:relative; }
+        .ab-manifesto-row{
+            display:grid; grid-template-columns:1fr 2px 1fr; gap:2.5rem;
+            align-items:start;
+        }
+        .ab-manifesto-divider{ background:linear-gradient(180deg, transparent, rgba(10,110,189,.25), transparent); }
+        .ab-manifesto-item{ position:relative; padding-left:.2rem; }
+        .ab-manifesto-num{
+            font-family:'Poppins',sans-serif; font-weight:800; font-size:3.2rem;
+            color:transparent; -webkit-text-stroke:1.5px rgba(10,110,189,.3);
+            line-height:1; margin-bottom:.5rem; display:block;
+        }
+        .ab-manifesto-item h4{ font-family:'Poppins',sans-serif; font-weight:700; color:var(--ab-ink); margin-bottom:.6rem; }
+        .ab-manifesto-item p{ color:var(--ab-muted); line-height:1.75; }
+        .ab-manifesto-icon{
+            width:44px; height:44px; border-radius:12px; margin-bottom:1rem;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--ab-primary), var(--ab-secondary)); color:#fff;
+        }
+        @media (max-width:767px){
+            .ab-manifesto-row{ grid-template-columns:1fr; gap:2.5rem; }
+            .ab-manifesto-divider{ display:none; }
+        }
+
+        /* ============================================================
+           CORE VALUES — sticky-note pinboard
+           ============================================================ */
+        .ab-pinboard{
+            background:
+                linear-gradient(rgba(10,110,189,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10,110,189,.035) 1px, transparent 1px);
+            background-size:26px 26px;
+            border-radius:26px;
+            padding:3rem 1.5rem;
+        }
+        .ab-pin-card{
+            position:relative;
+            background:var(--ab-paper);
+            border-radius:10px;
+            padding:2rem 1.4rem 1.6rem;
+            text-align:center;
+            box-shadow:0 14px 30px rgba(11,37,64,.14);
+            transition:transform .35s ease, box-shadow .35s ease;
+            height:100%;
+        }
+        .ab-pin-card:nth-child(1){ transform:rotate(-3deg); }
+        .ab-pin-card:nth-child(2){ transform:rotate(2deg); }
+        .ab-pin-card:nth-child(3){ transform:rotate(-2deg); }
+        .ab-pin-card:nth-child(4){ transform:rotate(3deg); }
+        .ab-pin-card:hover{
+            transform:rotate(0deg) translateY(-8px) !important;
+            box-shadow:0 24px 45px rgba(11,37,64,.22);
+            z-index:2;
+        }
+        .ab-pin-dot{
+            position:absolute; top:-11px; left:50%; transform:translateX(-50%);
+            width:22px; height:22px; border-radius:50%;
+            box-shadow:0 4px 8px rgba(0,0,0,.25);
+            border:3px solid #fff;
+        }
+        .ab-pin-card:nth-child(1) .ab-pin-dot{ background:var(--ab-primary); }
+        .ab-pin-card:nth-child(2) .ab-pin-dot{ background:var(--ab-secondary); }
+        .ab-pin-card:nth-child(3) .ab-pin-dot{ background:var(--ab-accent); }
+        .ab-pin-card:nth-child(4) .ab-pin-dot{ background:var(--ab-primary); }
+        .ab-pin-icon{
+            width:52px; height:52px; border-radius:50%; margin:.4rem auto 1rem;
+            display:flex; align-items:center; justify-content:center;
+            background:rgba(10,110,189,.08); color:var(--ab-primary); font-size:1.3rem;
+        }
+        .ab-pin-card h4{ font-family:'Poppins',sans-serif; font-weight:700; color:var(--ab-ink); font-size:1.02rem; margin-bottom:.5rem; }
+        .ab-pin-card p{ color:var(--ab-muted); font-size:.85rem; line-height:1.55; margin:0; }
+
+        /* ============================================================
+           WHY CHOOSE US / FACILITIES — clean checklist rows
+           ============================================================ */
+        .ab-list-row{
+            display:flex; align-items:flex-start; gap:1.1rem;
+            padding:1.1rem 0; border-bottom:1px solid rgba(10,110,189,.12);
+            transition:padding-left .3s ease, background .3s ease;
+        }
+        .ab-list-row:hover{ padding-left:.6rem; background:rgba(10,110,189,.035); }
+        .ab-list-icon{
+            flex:0 0 auto; width:46px; height:46px; border-radius:12px;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--ab-primary), var(--ab-secondary)); color:#fff;
+            font-size:1.05rem;
+        }
+        .ab-list-text h5{ font-family:'Poppins',sans-serif; font-weight:700; color:var(--ab-ink); font-size:.98rem; margin-bottom:.2rem; }
+        .ab-list-text p{ color:var(--ab-muted); font-size:.85rem; margin:0; line-height:1.5; }
+
+        /* ============================================================
+           WORKING HOURS — bold banner strip
+           ============================================================ */
+        .ab-hours-banner{
+            background:linear-gradient(120deg, var(--ab-primary), var(--ab-secondary));
+            border-radius:24px;
+            padding:2.5rem 2rem;
+            display:flex; align-items:center; justify-content:center; gap:1.5rem;
+            flex-wrap:wrap; text-align:center;
+            box-shadow:0 25px 50px rgba(10,110,189,.25);
+        }
+        .ab-hours-banner .ab-hours-icon{
+            width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.18);
+            display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.6rem;
+        }
+        .ab-hours-banner h4{ color:#fff; font-family:'Poppins',sans-serif; font-weight:700; margin-bottom:.2rem; }
+        .ab-hours-banner p{ color:rgba(255,255,255,.9); margin:0; }
+
+        /* ============================================================
+           CTA — full-bleed color block
+           ============================================================ */
+        .cta-section{
+            background:linear-gradient(120deg, var(--ab-primary), var(--ab-secondary)) !important;
+        }
+        .cta-content h2{ color:#fff !important; font-family:'Poppins',sans-serif; font-weight:800; }
+        .cta-content p{ color:rgba(255,255,255,.9) !important; }
+        .cta-section .btn-primary{
+            background:#fff !important; color:var(--ab-primary) !important; border:2px solid #fff !important;
+        }
+        .cta-section .btn-primary:hover{ background:transparent !important; color:#fff !important; }
+
+        /* ============================================================
+           FOOTER — deep navy contrast strip (kept dark by convention;
+           main page background remains light as requested)
+           ============================================================ */
+        .footer{ background:#0b2540 !important; }
+        .footer h5{ color:#fff !important; }
+        .footer p, .footer .small{ color:#9fb8d4 !important; }
+        .footer-links a{ color:#9fb8d4 !important; transition:color .25s ease; }
+        .footer-links a:hover{ color:var(--ab-accent) !important; }
+        .footer-credit-link{ color:var(--ab-secondary) !important; }
+        .footer-bottom hr{ border-color:rgba(255,255,255,.12) !important; }
+
+        .back-to-top{ background:var(--ab-primary) !important; color:#fff !important; }
+        .floating-appointment-btn{ background:var(--ab-primary) !important; color:#fff !important; }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="clinic-logo">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <span class="ms-2 brand-text">Dr. Ramya's <span class="brand-highlight">Dentistry</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Treatments.html#treatments">Treatments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Testimonials.html#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact.html#contact">Contact</a>
+                    </li>
+                </ul>
+                <a href="Appointment.html" class="btn btn-primary">
+    Book Appointment
+</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="hero-section page-hero">
+        <div class="page-hero-pattern"></div>
+        <div class="container">
+            <div class="page-hero-content text-center" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-hero-title">About Our Clinic</h1>
+                <nav aria-label="breadcrumb" class="breadcrumb-custom">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>About</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Our Clinic — editorial split with pinned photograph -->
+    <section class="about-section ab-about py-5">
+        <span class="ab-watermark" aria-hidden="true">01</span>
+        <div class="container position-relative">
+            <div class="row align-items-center gy-5">
+                <!-- Photo -->
+                <div class="col-lg-5" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="ab-photo-stage">
+                        <div class="ab-photo-accent" aria-hidden="true"></div>
+                        <div class="ab-badge-float">
+                            <i class="fas fa-shield-heart"></i>
+                            Ethical<br>Care
+                        </div>
+                        <div class="ab-photo-frame">
+                            <img src="https://images.pexels.com/photos/6812483/pexels-photo-6812483.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Sterilized dental instruments laid out in a modern treatment room">
+                            <div class="ab-photo-caption">Precision, hygiene &amp; care in every visit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="col-lg-7" data-aos="fade-left" data-aos-duration="1000">
+                    <span class="ab-kicker">Who We Are</span>
+                    <div class="section-heading">
+                        <h2>Creating Healthy &amp; Confident Smiles</h2>
+                        <div class="heading-line"></div>
+                    </div>
+                    <p class="section-description">
+                        Dr. Ramya's Multispeciality Dental Clinic is committed to providing ethical, patient-focused dental care using modern technology in a comfortable and hygienic environment. We believe every smile deserves expert attention, compassionate care and personalized treatment planning.
+                    </p>
+
+                    <div class="ab-pullquote">
+                        <i class="fas fa-quote-left" aria-hidden="true"></i>
+                        <p>Every instrument sterilized. Every room hygienic. Every procedure explained.</p>
+                    </div>
+
+                    <p class="section-description">
+                        From the moment you walk in, our focus is on your comfort and safety — so you always receive quality care in a calm, welcoming setting.
+                    </p>
+                   <a href="Appointment.html" class="btn btn-primary">
+    Book Application
+</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision — manifesto style -->
+    <section class="mv-section ab-manifesto py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <span class="ab-kicker d-inline-flex mx-auto">Our Purpose</span>
+                <h2>Mission &amp; Vision</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="ab-manifesto-row" data-aos="fade-up" data-aos-delay="100">
+                <div class="ab-manifesto-item">
+                    <span class="ab-manifesto-num">01</span>
+                    <div class="ab-manifesto-icon"><i class="fas fa-bullseye"></i></div>
+                    <h4>Our Mission</h4>
+                    <p>To deliver high-quality dental care through ethical practices, modern technology, and compassionate service — while ensuring every patient enjoys a safe and comfortable treatment experience.</p>
+                </div>
+                <div class="ab-manifesto-divider"></div>
+                <div class="ab-manifesto-item">
+                    <span class="ab-manifesto-num">02</span>
+                    <div class="ab-manifesto-icon"><i class="fas fa-eye"></i></div>
+                    <h4>Our Vision</h4>
+                    <p>To become one of the most trusted dental clinics in Coimbatore by providing exceptional oral healthcare and creating healthy, confident smiles for every patient we see.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values — sticky-note pinboard -->
+    <section class="core-values-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <span class="ab-kicker d-inline-flex mx-auto">What We Stand For</span>
+                <h2>Our Core Values</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="ab-pinboard" data-aos="fade-up" data-aos-delay="100">
+                <div class="row g-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="ab-pin-card">
+                            <span class="ab-pin-dot"></span>
+                            <div class="ab-pin-icon"><i class="fas fa-user-shield"></i></div>
+                            <h4>Patient First</h4>
+                            <p>Every decision starts with what's best for your health, comfort and long-term wellbeing.</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="ab-pin-card">
+                            <span class="ab-pin-dot"></span>
+                            <div class="ab-pin-icon"><i class="fas fa-scale-balanced"></i></div>
+                            <h4>Ethical Dentistry</h4>
+                            <p>Honest diagnosis and transparent treatment planning, free from unnecessary procedures.</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="ab-pin-card">
+                            <span class="ab-pin-dot"></span>
+                            <div class="ab-pin-icon"><i class="fas fa-microchip"></i></div>
+                            <h4>Advanced Technology</h4>
+                            <p>Modern dental equipment and techniques for precise, comfortable treatments.</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="ab-pin-card">
+                            <span class="ab-pin-dot"></span>
+                            <div class="ab-pin-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                            <h4>Compassionate Care</h4>
+                            <p>A gentle, attentive approach that keeps every patient calm and comfortable.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Our Clinic — checklist rows -->
+    <section class="why-choose-us py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <span class="ab-kicker d-inline-flex mx-auto">Advantages</span>
+                <h2>Why Choose Our Clinic</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-md-6">
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-user-md"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Experienced Dental Care</h5>
+                            <p>Years of clinical expertise across multiple dental specialities under one roof.</p>
+                        </div>
+                    </div>
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-microscope"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Modern Equipment</h5>
+                            <p>Advanced diagnostic and treatment technology for accurate, efficient dental care.</p>
+                        </div>
+                    </div>
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-shield-virus"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Sterilized Instruments</h5>
+                            <p>Strict sterilization protocols followed for every instrument and treatment room.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-couch"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Comfortable Environment</h5>
+                            <p>A calm, welcoming clinic atmosphere designed to ease dental anxiety.</p>
+                        </div>
+                    </div>
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Personalized Treatment</h5>
+                            <p>Treatment plans tailored to each patient's unique dental needs and goals.</p>
+                        </div>
+                    </div>
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-award"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Quality Dental Services</h5>
+                            <p>Consistent, high-quality outcomes backed by ethical and professional practice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinic Facilities — checklist rows -->
+    <section class="facilities-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <span class="ab-kicker d-inline-flex mx-auto">Inside The Clinic</span>
+                <h2>Clinic Facilities</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-md-6">
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-laptop-medical"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Digital Consultation</h5>
+                            <p>Clear digital diagnosis and treatment explanations for informed decisions.</p>
+                        </div>
+                    </div>
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-x-ray"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Modern Dental Equipment</h5>
+                            <p>Up-to-date equipment for precise, comfortable and efficient treatments.</p>
+                        </div>
+                    </div>
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-pump-soap"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Sterilization Standards</h5>
+                            <p>Rigorous sterilization protocols maintained across the clinic at all times.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-couch"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Comfortable Waiting Area</h5>
+                            <p>A relaxing waiting space designed with patient comfort in mind.</p>
+                        </div>
+                    </div>
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-face-smile"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Patient Friendly Environment</h5>
+                            <p>A warm, friendly clinic atmosphere for patients of every age.</p>
+                        </div>
+                    </div>
+                    <div class="ab-list-row">
+                        <div class="ab-list-icon"><i class="fas fa-door-closed"></i></div>
+                        <div class="ab-list-text">
+                            <h5>Safe Treatment Rooms</h5>
+                            <p>Hygienic, well-maintained treatment rooms built for safety and privacy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Working Hours — bold banner -->
+    <section class="hours-section py-5">
+        <div class="container">
+            <div class="ab-hours-banner" data-aos="zoom-up">
+                <div class="ab-hours-icon"><i class="fas fa-clock"></i></div>
+                <div>
+                    <h4>Working Hours</h4>
+                    <p>Monday – Sunday &nbsp;•&nbsp; 10:00 AM – 8:30 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action Section -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="cta-content text-center" data-aos="zoom-up">
+                <h2>Your Smile Deserves the Best Care</h2>
+                <p>Experience ethical, modern and compassionate dental care at Dr. Ramya's Multispeciality Dental Clinic.</p>
+                <a href="Appointment.html" class="btn btn-primary">
+   Book Appointment
+</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Dr. Ramya's Dental Clinic</h5>
+                    <p class="small">Premium dental care with modern technology and compassionate approach.</p>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="index.html#treatments">Treatments</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Treatments</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html#treatments">Dental Implants</a></li>
+                        <li><a href="index.html#treatments">Root Canal</a></li>
+                        <li><a href="index.html#treatments">Smile Designing</a></li>
+                        <li><a href="index.html#treatments">Orthodontics</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Hours</h5>
+                    <p class="small">
+                        Monday – Sunday<br>
+                        10:00 AM – 8:30 PM
+                    </p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="footer-bottom text-center">
+                <p class="small mb-0">&copy; 2026 Dr. Ramya&#39;s Multispeciality Dental Clinic. All rights reserved.</p>
+                <p class="small mb-0 mt-2">Designed by <a href="#" class="footer-credit-link">Web2Hub Technologies</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Appointment Button -->
+    <button class="floating-appointment-btn" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+        <i class="fas fa-calendar-check"></i>
+        <span>Book Now</span>
+    </button>
+
+    <!-- Appointment Modal -->
+  <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Book an Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Treatment</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a treatment...</option>
+                                <option value="implants">Dental Implants</option>
+                                <option value="root-canal">Root Canal Treatment</option>
+                                <option value="smile-design">Smile Designing</option>
+                                <option value="orthodontics">Orthodontics</option>
+                                <option value="whitening">Teeth Whitening</option>
+                                <option value="pediatric">Pediatric Dentistry</option>
+                                <option value="crowns">Dental Crowns</option>
+                                <option value="extraction">Wisdom Tooth Extraction</option>
+                                <option value="cleaning">Dental Cleaning</option>
+                                <option value="consultation">General Consultation</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" rows="3" placeholder="Tell us about your dental needs..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="Appointment.html" class="floating-appointment-btn">
+    <i class="fas fa-calendar-check"></i>
+    <span>Book now
+
+    </span>
+</a>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="assets/js/about.js"></script>
+</body>
+</html>

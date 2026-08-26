@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ramya's Multispeciality Dental Clinic - Premium Dental Care in Coimbatore</title>
+    <meta name="description" content="Experience premium dental care at Dr. Ramya's Multispeciality Dental Clinic in Coimbatore. 13+ years of expertise in dental implants, orthodontics, and smile designing.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Additional styles: hero video, treatment photos, and new unique sections -->
+    <style>
+        :root{
+            --clinic-teal:#00b8a9;
+            --clinic-blue:#005eb8;
+        }
+
+        /* ---------- Hero video background ---------- */
+        .hero-section{ position:relative; overflow:hidden; }
+        .hero-video-bg{
+            position:absolute; inset:0; width:100%; height:100%;
+            object-fit:cover; z-index:0;
+        }
+        .hero-section .hero-overlay{
+            position:absolute; inset:0; z-index:1;
+            background:linear-gradient(115deg, rgba(4,20,38,0.82) 0%, rgba(0,94,184,0.55) 45%, rgba(0,184,169,0.35) 100%);
+        }
+        .hero-section .container-fluid{ position:relative; z-index:2; }
+        .hero-section .floating-icons{ z-index:2; }
+
+        .hero-live-badge{
+            display:inline-flex; align-items:center; gap:.5rem;
+            background:rgba(255,255,255,0.14);
+            border:1px solid rgba(255,255,255,0.35);
+            backdrop-filter:blur(6px);
+            color:#fff; font-size:.85rem; font-weight:500;
+            padding:.4rem .9rem; border-radius:50px; margin-bottom:1.1rem;
+        }
+        .hero-live-badge .dot{
+            width:8px; height:8px; border-radius:50%;
+            background:var(--clinic-teal);
+            box-shadow:0 0 0 0 rgba(0,184,169,.7);
+            animation:pulse-dot 1.8s infinite;
+        }
+        @keyframes pulse-dot{
+            0%{ box-shadow:0 0 0 0 rgba(0,184,169,.6); }
+            70%{ box-shadow:0 0 0 8px rgba(0,184,169,0); }
+            100%{ box-shadow:0 0 0 0 rgba(0,184,169,0); }
+        }
+        @media (prefers-reduced-motion: reduce){
+            .hero-live-badge .dot{ animation:none; }
+        }
+
+        /* ---------- Section kicker (eyebrow) ---------- */
+        .section-kicker{
+            display:inline-block;
+            font-size:.78rem;
+            font-weight:600;
+            letter-spacing:.14em;
+            text-transform:uppercase;
+            color:var(--clinic-teal);
+            background:rgba(0,184,169,0.1);
+            border:1px solid rgba(0,184,169,0.25);
+            padding:.3rem .85rem;
+            border-radius:50px;
+            margin-bottom:.75rem;
+        }
+
+        /* ---------- Wave dividers ---------- */
+        .wave-divider{ line-height:0; }
+        .wave-divider svg{ display:block; width:100%; height:60px; }
+
+        /* ---------- Treatment card photos ---------- */
+        .treatment-card{ overflow:hidden; padding-top:0 !important; }
+        .treatment-media{
+            position:relative;
+            width:calc(100% + 0px);
+            margin:-0px -0px 1.25rem -0px;
+            aspect-ratio:4/3;
+            overflow:hidden;
+        }
+        .treatment-media img{
+            width:100%; height:100%; object-fit:cover;
+            display:block;
+            transition:transform .5s ease;
+        }
+        .treatment-card:hover .treatment-media img{ transform:scale(1.08); }
+        .treatment-media::after{
+            content:"";
+            position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(4,20,38,.55) 0%, rgba(4,20,38,0) 45%);
+        }
+        .treatment-icon-badge{
+            position:absolute; right:14px; bottom:-22px; z-index:2;
+            width:52px; height:52px; border-radius:16px;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--clinic-teal), var(--clinic-blue));
+            color:#fff; font-size:1.3rem;
+            box-shadow:0 8px 20px rgba(0,94,184,0.35);
+        }
+        .treatment-card-body{ padding:0 .25rem; }
+
+        /* ---------- Process / journey section ---------- */
+        .process-section{ position:relative; }
+        .process-track{
+            display:flex; flex-wrap:wrap; gap:0; position:relative;
+        }
+        .process-step{
+            flex:1 1 220px; text-align:center; padding:1.5rem 1rem; position:relative;
+        }
+        .process-step-number{
+            width:56px; height:56px; margin:0 auto 1rem;
+            border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            font-weight:700; font-size:1.15rem; color:#fff;
+            background:linear-gradient(135deg, var(--clinic-teal), var(--clinic-blue));
+            position:relative; z-index:2;
+        }
+        .process-step-title{ font-weight:600; margin-bottom:.4rem; }
+        .process-step-text{ font-size:.92rem; opacity:.8; margin:0; }
+        .process-connector{
+            position:absolute; top:28px; left:50%; width:100%; height:2px;
+            background:repeating-linear-gradient(to right, rgba(0,94,184,.35) 0 8px, transparent 8px 16px);
+            z-index:1;
+        }
+        .process-step:last-child .process-connector{ display:none; }
+        @media (max-width: 767px){
+            .process-connector{ display:none; }
+        }
+
+        /* ---------- About section: two-column with image ---------- */
+        .about-grid{
+            display:grid;
+            grid-template-columns:0.9fr 1.1fr;
+            gap:2.5rem;
+            align-items:center;
+        }
+        .about-media{
+            position:relative;
+            border-radius:22px;
+            overflow:hidden;
+            aspect-ratio:4/5;
+        }
+        .about-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+        .about-media-badge{
+            position:absolute; left:18px; bottom:18px;
+            background:rgba(255,255,255,0.92);
+            backdrop-filter:blur(6px);
+            border-radius:14px;
+            padding:.75rem 1.1rem;
+            display:flex; align-items:center; gap:.65rem;
+            box-shadow:0 10px 25px rgba(0,0,0,0.12);
+        }
+        .about-media-badge i{ color:var(--clinic-teal); font-size:1.4rem; }
+        .about-media-badge div strong{ display:block; font-size:1.05rem; line-height:1.1; }
+        .about-media-badge div span{ font-size:.78rem; opacity:.7; }
+        @media (max-width: 991px){
+            .about-grid{ grid-template-columns:1fr; }
+            .about-media{ aspect-ratio:16/9; max-width:480px; margin:0 auto 1.5rem; }
+        }
+
+        /* =========================================================
+           PREMIUM HOME PAGE REDESIGN — Hero / Honeycomb / Contact
+           Scoped to index.html only
+        ========================================================= */
+
+        /* ---------- Premium Hero ---------- */
+        .premium-hero{
+            position:relative;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            overflow:hidden;
+            background:linear-gradient(135deg, #041426 0%, #06263f 45%, #04352f 100%);
+        }
+        .premium-hero .hero-bg-img{
+            position:absolute; inset:0; width:100%; height:100%;
+            object-fit:cover; z-index:0; opacity:.55;
+        }
+        .premium-hero .hero-gradient-overlay{
+            position:absolute; inset:0; z-index:1;
+            background:linear-gradient(120deg, rgba(4,20,38,.92) 10%, rgba(0,94,184,.62) 50%, rgba(0,184,169,.42) 100%);
+        }
+        .premium-hero .hero-blob{
+            position:absolute; border-radius:50%; filter:blur(70px); z-index:1; opacity:.55;
+            animation:blob-float 9s ease-in-out infinite;
+        }
+        .premium-hero .hero-blob-1{ width:380px; height:380px; background:var(--clinic-teal); top:-120px; right:-100px; }
+        .premium-hero .hero-blob-2{ width:320px; height:320px; background:var(--clinic-blue); bottom:-140px; left:-80px; animation-delay:2s; }
+        @keyframes blob-float{
+            0%,100%{ transform:translate(0,0) scale(1); }
+            50%{ transform:translate(25px,-20px) scale(1.08); }
+        }
+        .premium-hero .container-fluid{ position:relative; z-index:3; }
+
+        .premium-hero .hero-eyebrow{
+            display:inline-flex; align-items:center; gap:.55rem;
+            background:rgba(255,255,255,0.12);
+            border:1px solid rgba(255,255,255,0.3);
+            backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+            color:#fff; font-size:.82rem; font-weight:500;
+            padding:.45rem 1rem; border-radius:50px; margin-bottom:1.5rem;
+        }
+        .premium-hero .hero-eyebrow .dot{
+            width:8px; height:8px; border-radius:50%; background:var(--clinic-teal);
+            box-shadow:0 0 0 0 rgba(0,184,169,.7); animation:pulse-dot 1.8s infinite;
+        }
+        .premium-hero .hero-heading{
+            font-family:'Poppins', sans-serif;
+            font-weight:700;
+            font-size:clamp(2.2rem, 4.4vw, 3.6rem);
+            line-height:1.15;
+            color:#fff;
+            margin-bottom:1.4rem;
+            letter-spacing:-.01em;
+        }
+        .premium-hero .hero-heading .accent{
+            background:linear-gradient(90deg, var(--clinic-teal), #4fd9c9);
+            -webkit-background-clip:text; background-clip:text; color:transparent;
+        }
+        .premium-hero .hero-sub{
+            font-size:1.08rem; color:rgba(255,255,255,.82); max-width:540px;
+            margin-bottom:2.2rem; line-height:1.75; font-weight:300;
+        }
+        .premium-hero .hero-cta-group{ display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2.6rem; }
+        .btn-hero-primary{
+            background:linear-gradient(135deg, var(--clinic-teal), var(--clinic-blue));
+            color:#fff; border:none; padding:.95rem 1.9rem; border-radius:50px;
+            font-weight:600; font-size:1rem; display:inline-flex; align-items:center; gap:.6rem;
+            box-shadow:0 12px 30px rgba(0,184,169,.35);
+            transition:transform .35s ease, box-shadow .35s ease;
+        }
+        .btn-hero-primary:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,184,169,.5); color:#fff; }
+        .btn-hero-outline{
+            background:rgba(255,255,255,.08);
+            border:1.5px solid rgba(255,255,255,.55);
+            color:#fff; padding:.95rem 1.9rem; border-radius:50px;
+            font-weight:600; font-size:1rem; display:inline-flex; align-items:center; gap:.6rem;
+            backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+            transition:transform .35s ease, background .35s ease;
+        }
+        .btn-hero-outline:hover{ transform:translateY(-4px); background:rgba(255,255,255,.18); color:#fff; }
+
+        .premium-hero .hero-stats-row{ display:flex; flex-wrap:wrap; gap:1.6rem; }
+        .premium-hero .hero-stat{
+            display:flex; align-items:center; gap:.8rem;
+            background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.18);
+            backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+            border-radius:16px; padding:.85rem 1.15rem;
+            animation:soft-float 5s ease-in-out infinite;
+        }
+        .premium-hero .hero-stat:nth-child(2){ animation-delay:.6s; }
+        .premium-hero .hero-stat:nth-child(3){ animation-delay:1.2s; }
+        @keyframes soft-float{
+            0%,100%{ transform:translateY(0); }
+            50%{ transform:translateY(-8px); }
+        }
+        .premium-hero .hero-stat-icon{
+            width:42px; height:42px; border-radius:12px; flex-shrink:0;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--clinic-teal), var(--clinic-blue));
+            color:#fff; font-size:1.1rem;
+        }
+        .premium-hero .hero-stat h6{ color:#fff; margin:0; font-weight:700; font-size:.98rem; }
+        .premium-hero .hero-stat span{ color:rgba(255,255,255,.7); font-size:.78rem; }
+
+        /* Right side — doctor image + glass card */
+        .premium-hero .hero-visual{ position:relative; }
+        .premium-hero .hero-doctor-frame{
+            position:relative; border-radius:28px; overflow:hidden;
+            box-shadow:0 30px 70px rgba(0,0,0,.45);
+            border:1px solid rgba(255,255,255,.18);
+            max-width:420px; margin:0 auto;
+            animation:soft-float 6s ease-in-out infinite;
+        }
+        .premium-hero .hero-doctor-frame img{ width:100%; height:100%; object-fit:cover; aspect-ratio:4/5; display:block; }
+        .premium-hero .hero-doctor-frame::after{
+            content:""; position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(4,20,38,.75) 0%, rgba(4,20,38,0) 55%);
+        }
+        .premium-hero .hero-doctor-caption{
+            position:absolute; left:20px; bottom:18px; z-index:2; color:#fff;
+        }
+        .premium-hero .hero-doctor-caption strong{ display:block; font-size:1.05rem; }
+        .premium-hero .hero-doctor-caption span{ font-size:.8rem; color:rgba(255,255,255,.8); }
+
+        .premium-hero .hero-glass-badge{
+            position:absolute; z-index:3;
+            background:rgba(255,255,255,.14);
+            border:1px solid rgba(255,255,255,.35);
+            backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+            border-radius:18px; padding:.9rem 1.15rem;
+            box-shadow:0 15px 35px rgba(0,0,0,.25);
+            display:flex; align-items:center; gap:.75rem;
+            animation:soft-float 5s ease-in-out infinite;
+        }
+        .premium-hero .hero-glass-badge.badge-top{ top:-18px; right:8px; animation-delay:.3s; }
+        .premium-hero .hero-glass-badge.badge-bottom{ bottom:-20px; left:-10px; animation-delay:1s; }
+        .premium-hero .hero-glass-badge i{ font-size:1.4rem; color:var(--clinic-teal); }
+        .premium-hero .hero-glass-badge strong{ color:#fff; display:block; font-size:.95rem; }
+        .premium-hero .hero-glass-badge span{ color:rgba(255,255,255,.75); font-size:.75rem; }
+
+        .premium-hero .hero-floating-icon{
+            position:absolute; z-index:2; color:rgba(255,255,255,.35); font-size:1.6rem;
+            animation:soft-float 6s ease-in-out infinite;
+        }
+
+        .hero-scroll-indicator{
+            position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+            z-index:3; color:rgba(255,255,255,.75); text-align:center; font-size:.75rem;
+            display:flex; flex-direction:column; align-items:center; gap:.4rem;
+            letter-spacing:.08em; text-transform:uppercase;
+        }
+        .hero-scroll-indicator .scroll-mouse{
+            width:26px; height:42px; border:2px solid rgba(255,255,255,.6); border-radius:20px;
+            display:flex; justify-content:center; padding-top:6px;
+        }
+        .hero-scroll-indicator .scroll-mouse span{
+            width:4px; height:8px; border-radius:2px; background:var(--clinic-teal);
+            animation:scroll-dot 1.6s ease-in-out infinite;
+        }
+        @keyframes scroll-dot{
+            0%{ transform:translateY(0); opacity:1; }
+            70%{ transform:translateY(12px); opacity:0; }
+            100%{ opacity:0; }
+        }
+        @media (prefers-reduced-motion: reduce){
+            .premium-hero .hero-blob, .premium-hero .hero-stat, .premium-hero .hero-doctor-frame,
+            .premium-hero .hero-glass-badge, .premium-hero .hero-floating-icon, .hero-scroll-indicator .scroll-mouse span{
+                animation:none;
+            }
+        }
+        @media (max-width:991px){
+            .premium-hero{ min-height:auto; padding:7.5rem 0 4rem; }
+            .premium-hero .hero-visual{ margin-top:3rem; }
+        }
+
+        /* ---------- Honeycomb Featured Treatments ---------- */
+        .honeycomb-section{ position:relative; overflow:hidden; background:var(--bg-light); }
+        .honeycomb-wrap{
+            position:relative;
+            width:100%; max-width:700px; height:700px;
+            margin:3rem auto 1rem;
+        }
+        .honeycomb-svg-layer{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+        .honeycomb-svg-layer line{
+            stroke:url(#beamGradient); stroke-width:3; stroke-linecap:round;
+            opacity:0; transition:opacity .3s ease;
+        }
+        .honeycomb-svg-layer line.beam-active{
+            opacity:1;
+            stroke-dasharray:260;
+            stroke-dashoffset:260;
+            animation:beam-travel 1s ease forwards;
+        }
+        @keyframes beam-travel{ to{ stroke-dashoffset:0; } }
+
+        .honeycomb-center{
+            position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+            width:130px; height:130px; border-radius:50%; z-index:2;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--clinic-teal), var(--clinic-blue));
+            box-shadow:0 0 0 8px rgba(0,184,169,.12), 0 20px 45px rgba(0,94,184,.35);
+            color:#fff; font-size:2.6rem;
+            animation:logo-glow 3s ease-in-out infinite;
+        }
+        .honeycomb-center.logo-pulse{ animation:logo-pulse-burst .8s ease; }
+        @keyframes logo-glow{
+            0%,100%{ box-shadow:0 0 0 8px rgba(0,184,169,.12), 0 20px 45px rgba(0,94,184,.35); }
+            50%{ box-shadow:0 0 0 16px rgba(0,184,169,.2), 0 20px 55px rgba(0,94,184,.5); }
+        }
+        @keyframes logo-pulse-burst{
+            0%{ transform:translate(-50%,-50%) scale(1); }
+            40%{ transform:translate(-50%,-50%) scale(1.18); box-shadow:0 0 0 22px rgba(0,184,169,.25), 0 25px 60px rgba(0,94,184,.6); }
+            100%{ transform:translate(-50%,-50%) scale(1); }
+        }
+
+        .hex-card{
+            position:absolute; top:50%; left:50%; z-index:2;
+            width:196px; height:170px;
+            clip-path:polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+            background:rgba(255,255,255,.75);
+            backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+            border:1px solid rgba(255,255,255,.6);
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            text-align:center; padding:1.1rem .9rem;
+            cursor:pointer; user-select:none;
+            box-shadow:0 10px 25px rgba(0,94,184,.12);
+            transition:transform .4s ease, box-shadow .4s ease, background .4s ease;
+            animation:hex-float 5s ease-in-out infinite;
+        }
+        .hex-card:nth-of-type(odd){ animation-delay:.4s; }
+        .hex-card:hover, .hex-card.hex-active{
+            transform:var(--hex-pos) scale(1.09);
+            box-shadow:0 20px 45px rgba(0,184,169,.35);
+            background:rgba(255,255,255,.95);
+        }
+        .hex-card.hex-active{ background:linear-gradient(160deg, rgba(0,184,169,.16), rgba(255,255,255,.92)); }
+        @keyframes hex-float{
+            0%,100%{ transform:var(--hex-pos) translateY(0); }
+            50%{ transform:var(--hex-pos) translateY(-10px); }
+        }
+        .hex-card .hex-icon{
+            width:46px; height:46px; border-radius:14px; margin-bottom:.55rem;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--clinic-teal), var(--clinic-blue));
+            color:#fff; font-size:1.2rem; transition:transform .4s ease;
+        }
+        .hex-card:hover .hex-icon, .hex-card.hex-active .hex-icon{ transform:rotate(-8deg) scale(1.1); }
+        .hex-card h6{ font-size:.92rem; font-weight:600; margin-bottom:.2rem; color:var(--dark-text); }
+        .hex-card p{ font-size:.72rem; color:var(--gray-text); margin:0; line-height:1.3; }
+
+        /* Hexagon ring positions (desktop) */
+        .hex-card[data-pos="0"]{ --hex-pos: translate(-50%, calc(-50% - 255px)); transform:var(--hex-pos); }
+        .hex-card[data-pos="1"]{ --hex-pos: translate(calc(-50% + 221px), calc(-50% - 127px)); transform:var(--hex-pos); }
+        .hex-card[data-pos="2"]{ --hex-pos: translate(calc(-50% + 221px), calc(-50% + 127px)); transform:var(--hex-pos); }
+        .hex-card[data-pos="3"]{ --hex-pos: translate(-50%, calc(-50% + 255px)); transform:var(--hex-pos); }
+        .hex-card[data-pos="4"]{ --hex-pos: translate(calc(-50% - 221px), calc(-50% + 127px)); transform:var(--hex-pos); }
+        .hex-card[data-pos="5"]{ --hex-pos: translate(calc(-50% - 221px), calc(-50% - 127px)); transform:var(--hex-pos); }
+
+        @media (prefers-reduced-motion: reduce){
+            .hex-card, .honeycomb-center{ animation:none; }
+        }
+
+        @media (max-width: 767px){
+            .honeycomb-wrap{ display:none; }
+            .honeycomb-mobile{ display:flex !important; }
+        }
+        .honeycomb-mobile{
+            display:none; gap:1.1rem; overflow-x:auto; padding:1.5rem .5rem 1rem;
+            scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+        }
+        .honeycomb-mobile::-webkit-scrollbar{ height:6px; }
+        .honeycomb-mobile::-webkit-scrollbar-thumb{ background:var(--clinic-teal); border-radius:10px; }
+        .honeycomb-mobile .hex-card-mobile{
+            flex:0 0 200px; scroll-snap-align:center;
+            background:#fff; border-radius:18px; padding:1.4rem 1.1rem; text-align:center;
+            box-shadow:0 10px 25px rgba(0,94,184,.12);
+        }
+        .honeycomb-mobile .hex-icon{
+            width:46px; height:46px; border-radius:14px; margin:0 auto .6rem;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--clinic-teal), var(--clinic-blue));
+            color:#fff; font-size:1.2rem;
+        }
+        .honeycomb-mobile .hex-card-mobile h6{ font-weight:600; margin-bottom:.25rem; }
+        .honeycomb-mobile .hex-card-mobile p{ font-size:.78rem; color:var(--gray-text); margin:0; }
+
+        .view-all-treatments{ text-align:center; margin-top:1.5rem; }
+        .view-all-treatments p{ color:var(--gray-text); margin-bottom:1rem; font-size:1.02rem; }
+
+        /* ---------- Premium Contact Preview ---------- */
+        .contact-premium{ position:relative; overflow:hidden; background:linear-gradient(180deg, var(--bg-light) 0%, #eef6f5 100%); }
+        .contact-premium .contact-blob{
+            position:absolute; border-radius:50%; filter:blur(80px); opacity:.35; z-index:0;
+            animation:blob-float 10s ease-in-out infinite;
+        }
+        .contact-premium .contact-blob-1{ width:340px; height:340px; background:var(--accent-teal); top:-100px; left:-80px; }
+        .contact-premium .contact-blob-2{ width:300px; height:300px; background:var(--primary-blue); bottom:-90px; right:-70px; animation-delay:2.5s; }
+        .contact-premium .contact-floating-icon{
+            position:absolute; z-index:0; color:rgba(0,94,184,.12); font-size:2.8rem;
+            animation:soft-float 6s ease-in-out infinite;
+        }
+        .contact-premium .contact-inner{ position:relative; z-index:1; max-width:960px; margin:0 auto; }
+
+        .contact-glass-grid{
+            display:grid; grid-template-columns:repeat(4, 1fr); gap:1.1rem; margin:2.5rem 0 3rem;
+        }
+        .contact-glass-card{
+            background:rgba(255,255,255,.7); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,.6); border-radius:20px; padding:1.6rem 1.2rem; text-align:center;
+            box-shadow:0 12px 30px rgba(0,94,184,.08);
+            transition:transform .35s ease, box-shadow .35s ease;
+        }
+        .contact-glass-card:hover{ transform:translateY(-8px); box-shadow:0 20px 40px rgba(0,184,169,.2); }
+        .contact-glass-card .contact-glass-icon{
+            width:52px; height:52px; border-radius:16px; margin:0 auto 1rem;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--clinic-teal), var(--clinic-blue));
+            color:#fff; font-size:1.25rem;
+        }
+        .contact-glass-card h6{ font-weight:700; margin-bottom:.5rem; font-size:.95rem; }
+        .contact-glass-card p{ font-size:.85rem; color:var(--gray-text); margin:0; line-height:1.5; }
+
+        .contact-form-glass{
+            background:rgba(255,255,255,.85); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+            border:1px solid rgba(255,255,255,.7); border-radius:24px; padding:2.4rem;
+            box-shadow:0 20px 50px rgba(0,94,184,.12); max-width:640px; margin:0 auto;
+        }
+        @media (max-width:991px){
+            .contact-glass-grid{ grid-template-columns:repeat(2, 1fr); }
+        }
+        @media (max-width:575px){
+            .contact-glass-grid{ grid-template-columns:1fr; }
+            .contact-form-glass{ padding:1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="clinic-logo">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <span class="ms-2 brand-text">Dr. Ramya's <span class="brand-highlight">Dentistry</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" href="Treatments.html">Treatments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Testimonials.html">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact.html">Contact</a>
+                    </li>
+                </ul>
+           <a href="Appointment.html" class="btn btn-appointment ms-3">
+    <i class="fas fa-calendar-check me-2"></i> Book Appointment
+             </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Premium Redesign) -->
+    <section id="home" class="hero-section premium-hero">
+        <video class="hero-bg-img" autoplay muted loop playsinline poster="https://images.pexels.com/videos/4490546/pexels-photo-4490546.jpeg?auto=compress&cs=tinysrgb&w=1600">
+            <source src="https://videos.pexels.com/video-files/4490546/4490546-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-gradient-overlay"></div>
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+
+        <!-- Floating Medical Icons -->
+        <i class="fas fa-tooth hero-floating-icon" style="top:16%; left:6%;"></i>
+        <i class="fas fa-tooth hero-floating-icon" style="bottom:14%; left:44%; animation-delay:1.4s;"></i>
+        <i class="fas fa-heart-pulse hero-floating-icon" style="top:38%; left:2%; animation-delay:2.2s;"></i>
+
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="row align-items-center">
+                <!-- Left Content -->
+                <div class="col-lg-8 mx-auto hero-left-content text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <span class="hero-eyebrow"><span class="dot"></span> Now welcoming new patients in Coimbatore</span>
+                    <h1 class="hero-heading">Transforming Smiles with <span class="accent">Advanced Dental Care</span></h1>
+                    <p class="hero-sub mx-auto">Dr. Ramya's Multispeciality Dental Clinic blends modern technology with ethical, patient-first dentistry — delivering comfortable, precise, and lasting results for every smile.</p>
+
+                    <div class="hero-cta-group justify-content-center">
+                        <a href="Appointment.html" class="btn-hero-primary">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </a>
+                        <a href="Treatments.html" class="btn-hero-outline">
+                            <i class="fas fa-tooth"></i> Explore Treatments
+                        </a>
+                    </div>
+
+                    <div class="hero-stats-row justify-content-center">
+                        <div class="hero-stat">
+                            <div class="hero-stat-icon"><i class="fas fa-medal"></i></div>
+                            <div><h6>13+ Years</h6><span>Experience</span></div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-icon"><i class="fas fa-microchip"></i></div>
+                            <div><h6>Advanced</h6><span>Technology</span></div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-icon"><i class="fas fa-heart-pulse"></i></div>
+                            <div><h6>Patient</h6><span>Centered Care</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#about" class="hero-scroll-indicator">
+            <span>Scroll</span>
+            <span class="scroll-mouse"><span></span></span>
+        </a>
+    </section>
+
+    <!-- Trust Strip Section -->
+    <section class="trust-strip py-4">
+        <div class="container">
+            <div class="row align-items-center text-center">
+                <div class="col-md-3 trust-item" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Modern Equipment</span>
+                </div>
+                <div class="col-md-3 trust-item" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Sterilized Instruments</span>
+                </div>
+                <div class="col-md-3 trust-item" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Ethical Dentistry</span>
+                </div>
+                <div class="col-md-3 trust-item" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Comfortable Treatment</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview Section -->
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="about-grid">
+                <!-- Image -->
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <div class="about-media">
+                        <img src="https://images.pexels.com/photos/18605685/pexels-photo-18605685.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Dentist consulting a patient inside Dr. Ramya's Multispeciality Dental Clinic">
+                        <div class="about-media-badge">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>2,500+</strong>
+                                <span>Happy Patients</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div data-aos="fade-up" data-aos-duration="1000">
+                    <span class="section-kicker">About Our Clinic</span>
+                    <div class="section-heading">
+                        <h2>Dentistry Built Around You</h2>
+                        <div class="heading-line"></div>
+                    </div>
+                    <p class="section-description">
+                        At Dr. Ramya's Multispeciality Dental Clinic, we believe every smile deserves exceptional care. Our clinic combines modern dental technology, ethical treatment planning, and personalized attention to help patients achieve healthy and confident smiles in a safe and comfortable environment.
+                    </p>
+                    <p class="section-description">
+                        Under the leadership of Dr. Ramya Manogaran, MDS, our team is dedicated to providing comprehensive dental solutions with a patient-first approach. We strive to make every visit comfortable and stress-free.
+                    </p>
+                    <a href="about.html" class="btn btn-primary btn-lg mt-4">
+                        Read More <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker d-block mx-auto" style="width:fit-content;">What Sets Us Apart</span>
+                <h2>Why Choose Us</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4 class="why-card-title">Experienced Dentist</h4>
+                        <p class="why-card-text">Over 13 years of expertise in comprehensive dental care and specialized treatments with a proven track record of success.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h4 class="why-card-title">Advanced Technology</h4>
+                        <p class="why-card-text">Latest dental equipment and techniques ensuring precise diagnosis and minimally invasive treatments for optimal results.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="why-card-title">Hygienic Environment</h4>
+                        <p class="why-card-text">Strict sterilization protocols and modern facility standards to ensure maximum safety and infection control.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4 class="why-card-title">Patient First Care</h4>
+                        <p class="why-card-text">Personalized treatment plans tailored to individual needs with compassionate, attentive care every step of the way.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Your Visit, Step by Step -->
+    <section class="process-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker d-block mx-auto" style="width:fit-content;">How It Works</span>
+                <h2>Your Visit, Step by Step</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+            <div class="process-track">
+                <div class="process-step" data-aos="fade-up" data-aos-delay="0">
+                    <div class="process-connector"></div>
+                    <div class="process-step-number">1</div>
+                    <h5 class="process-step-title">Book Online</h5>
+                    <p class="process-step-text">Choose a treatment and time that works for you in under a minute.</p>
+                </div>
+                <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-connector"></div>
+                    <div class="process-step-number">2</div>
+                    <h5 class="process-step-title">Consultation</h5>
+                    <p class="process-step-text">Dr. Ramya examines your teeth and explains the best course of action.</p>
+                </div>
+                <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-connector"></div>
+                    <div class="process-step-number">3</div>
+                    <h5 class="process-step-title">Treatment</h5>
+                    <p class="process-step-text">Advanced equipment and gentle technique keep you comfortable throughout.</p>
+                </div>
+                <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-connector"></div>
+                    <div class="process-step-number">4</div>
+                    <h5 class="process-step-title">Aftercare</h5>
+                    <p class="process-step-text">Clear recovery guidance and follow-ups so results last.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Treatments — Honeycomb (Premium Redesign) -->
+    <section id="treatments" class="honeycomb-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-4" data-aos="fade-up">
+                <span class="section-kicker d-block mx-auto" style="width:fit-content;">Our Expertise</span>
+                <h2>Featured Treatments</h2>
+                <div class="heading-line mx-auto"></div>
+                <p class="text-muted mt-2" style="max-width:520px; margin:0 auto;">Tap a treatment to see it connect to our care at the center of everything we do.</p>
+            </div>
+
+            <!-- Desktop / Tablet Honeycomb -->
+            <div class="honeycomb-wrap" data-aos="zoom-up">
+                <svg class="honeycomb-svg-layer" viewBox="0 0 700 700">
+                    <defs>
+                        <linearGradient id="beamGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00B8A9"/>
+                            <stop offset="100%" stop-color="#005EB8"/>
+                        </linearGradient>
+                    </defs>
+                    <line id="beam-0" x1="350" y1="350" x2="350" y2="95"></line>
+                    <line id="beam-1" x1="350" y1="350" x2="571" y2="223"></line>
+                    <line id="beam-2" x1="350" y1="350" x2="571" y2="477"></line>
+                    <line id="beam-3" x1="350" y1="350" x2="350" y2="605"></line>
+                    <line id="beam-4" x1="350" y1="350" x2="129" y2="477"></line>
+                    <line id="beam-5" x1="350" y1="350" x2="129" y2="223"></line>
+                </svg>
+
+                <div class="honeycomb-center" id="honeycombLogo">
+                    <i class="fas fa-tooth"></i>
+                </div>
+
+                <div class="hex-card" data-pos="0" data-index="0" tabindex="0" role="button" aria-label="Teeth Whitening">
+                    <div class="hex-icon"><i class="fas fa-spa"></i></div>
+                    <h6>Teeth Whitening</h6>
+                    <p>Brighten your smile safely</p>
+                </div>
+                <div class="hex-card" data-pos="1" data-index="1" tabindex="0" role="button" aria-label="Root Canal Treatment">
+                    <div class="hex-icon"><i class="fas fa-diagram-project"></i></div>
+                    <h6>Root Canal</h6>
+                    <p>Precise, pain-free care</p>
+                </div>
+                <div class="hex-card" data-pos="2" data-index="2" tabindex="0" role="button" aria-label="Smile Designing">
+                    <div class="hex-icon"><i class="fas fa-smile"></i></div>
+                    <h6>Smile Designing</h6>
+                    <p>Your dream smile, crafted</p>
+                </div>
+                <div class="hex-card" data-pos="3" data-index="3" tabindex="0" role="button" aria-label="Pediatric Dentistry">
+                    <div class="hex-icon"><i class="fas fa-child"></i></div>
+                    <h6>Kids Dentistry</h6>
+                    <p>Gentle care for little smiles</p>
+                </div>
+                <div class="hex-card" data-pos="4" data-index="4" tabindex="0" role="button" aria-label="Orthodontics">
+                    <div class="hex-icon"><i class="fas fa-align-justify"></i></div>
+                    <h6>Dental Braces</h6>
+                    <p>Straighter teeth, better bite</p>
+                </div>
+                <div class="hex-card" data-pos="5" data-index="5" tabindex="0" role="button" aria-label="Dental Implants">
+                    <div class="hex-icon"><i class="fas fa-tooth"></i></div>
+                    <h6>Dental Implants</h6>
+                    <p>Permanent, natural results</p>
+                </div>
+            </div>
+
+            <!-- Mobile Swipeable Row -->
+            <div class="honeycomb-mobile">
+                <div class="hex-card-mobile"><div class="hex-icon"><i class="fas fa-spa"></i></div><h6>Teeth Whitening</h6><p>Brighten your smile safely</p></div>
+                <div class="hex-card-mobile"><div class="hex-icon"><i class="fas fa-diagram-project"></i></div><h6>Root Canal</h6><p>Precise, pain-free care</p></div>
+                <div class="hex-card-mobile"><div class="hex-icon"><i class="fas fa-smile"></i></div><h6>Smile Designing</h6><p>Your dream smile, crafted</p></div>
+                <div class="hex-card-mobile"><div class="hex-icon"><i class="fas fa-child"></i></div><h6>Kids Dentistry</h6><p>Gentle care for little smiles</p></div>
+                <div class="hex-card-mobile"><div class="hex-icon"><i class="fas fa-align-justify"></i></div><h6>Dental Braces</h6><p>Straighter teeth, better bite</p></div>
+                <div class="hex-card-mobile"><div class="hex-icon"><i class="fas fa-tooth"></i></div><h6>Dental Implants</h6><p>Permanent, natural results</p></div>
+            </div>
+
+            <div class="view-all-treatments" data-aos="fade-up">
+                <p>Looking for more treatments?</p>
+                <a href="Treatments.html" class="btn btn-primary btn-lg">View All Treatments <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Section -->
+    <section class="doctor-section py-5">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <!-- Doctor Info -->
+                <div class="col-lg-9 text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <span class="section-kicker d-inline-block">Meet Your Dentist</span>
+                    <h3 class="doctor-name mt-3">Dr. Ramya Manogaran</h3>
+                    <p class="doctor-qualification">MDS - Master of Dental Surgery</p>
+                    <div class="doctor-intro">
+                        <p>Dr. Ramya Manogaran is a highly skilled and compassionate dental surgeon with over 13 years of experience in multispeciality dentistry. With a Master's degree in Dental Surgery, she has developed expertise across various dental disciplines including implantology, cosmetic dentistry, and surgical extraction.</p>
+                        <p>Her patient-centric approach combined with advanced clinical knowledge has earned her a reputation as a trusted dental professional in Coimbatore. Dr. Ramya is committed to staying updated with the latest advancements in dental science and technology to provide the best possible outcomes for her patients.</p>
+                    </div>
+                    <a href="Appointment.html" class="btn btn-primary mt-3">
+                      Book an Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker d-block mx-auto" style="width:fit-content;">Patient Stories</span>
+                <h2>What Our Patients Say</h2>
+                <p class="text-muted small mt-2">Sample testimonials for demonstration purposes</p>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="swiper testimonials-swiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <!-- Testimonial 1 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"Dr. Ramya provided exceptional care during my dental implant procedure. The entire team was professional, friendly, and made me feel completely comfortable. Highly recommended!"</p>
+                            <h5 class="testimonial-author">Arun Kumar</h5>
+                            <p class="testimonial-role">Patient</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"I was anxious about my root canal treatment, but Dr. Ramya's gentle approach and clear explanations put me at ease. The treatment was painless and the results are perfect!"</p>
+                            <h5 class="testimonial-author">Priya Sharma</h5>
+                            <p class="testimonial-role">Patient</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"The smile designing procedure has completely transformed my appearance. Dr. Ramya's attention to detail and artistic approach created the smile of my dreams!"</p>
+                            <h5 class="testimonial-author">Madhavi Nair</h5>
+                            <p class="testimonial-role">Patient</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"Brought my daughter for pediatric dentistry. Dr. Ramya made the experience fun and painless. My child looks forward to her dental visits now!"</p>
+                            <h5 class="testimonial-author">Rajesh Iyer</h5>
+                            <p class="testimonial-role">Parent</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"Professional, hygienic, and welcoming environment. The staff is always courteous and Dr. Ramya's expertise is evident in the quality of treatment. Five stars!"</p>
+                            <h5 class="testimonial-author">Sunita Menon</h5>
+                            <p class="testimonial-role">Patient</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <button class="swiper-button-prev testimonials-prev" aria-label="Previous testimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="swiper-button-next testimonials-next" aria-label="Next testimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action Section -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="cta-content text-center" data-aos="zoom-up">
+                <h2>Book Your Dental Consultation Today</h2>
+                <p>Take the first step towards a healthier, more confident smile</p>
+                <a href="Appointment.html" class="btn btn-primary">
+    Book Appointment
+</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Preview Section (Premium Redesign) -->
+    <section id="contact" class="contact-premium py-5">
+        <div class="contact-blob contact-blob-1"></div>
+        <div class="contact-blob contact-blob-2"></div>
+        <i class="fas fa-tooth contact-floating-icon" style="top:12%; right:8%;"></i>
+        <i class="fas fa-tooth contact-floating-icon" style="bottom:10%; left:6%; animation-delay:1.5s;"></i>
+
+        <div class="container">
+            <div class="contact-inner">
+                <div class="section-heading text-center mb-2" data-aos="fade-up">
+                    <span class="section-kicker d-block mx-auto" style="width:fit-content;">Get In Touch</span>
+                    <h2>We'd Love to Hear From You</h2>
+                    <div class="heading-line mx-auto"></div>
+                    <p class="text-muted mt-2">Dr. Ramya's Multispeciality Dental Clinic</p>
+                </div>
+
+                <!-- Glass Info Grid -->
+                <div class="contact-glass-grid">
+                    <div class="contact-glass-card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="contact-glass-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h6>Address</h6>
+                        <p>302, Pollachi Main Road, Sundarapuram, Coimbatore – 641024</p>
+                    </div>
+                    <div class="contact-glass-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="contact-glass-icon"><i class="fas fa-clock"></i></div>
+                        <h6>Working Hours</h6>
+                        <p>Monday – Sunday<br>10:00 AM – 8:30 PM</p>
+                    </div>
+                    <div class="contact-glass-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="contact-glass-icon"><i class="fas fa-phone"></i></div>
+                        <h6>Phone</h6>
+                        <p>+91 98765 43210</p>
+                    </div>
+                    <div class="contact-glass-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="contact-glass-icon"><i class="fas fa-envelope"></i></div>
+                        <h6>Email</h6>
+                        <p>care@drramyadental.com</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-glass" data-aos="zoom-up">
+                    <h4 class="text-center mb-4">Send us a Message</h4>
+                    <form id="contactForm" class="contact-form">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="contactName" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="contactEmail" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" class="form-control" id="contactPhone" placeholder="Your Phone Number" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" id="contactMessage" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Google Maps -->
+                <div class="mt-5" data-aos="zoom-up">
+                    <div class="map-embed rounded overflow-hidden shadow-sm">
+                        <iframe
+                            src="https://www.google.com/maps?q=Sundarapuram,Coimbatore&output=embed"
+                            width="100%"
+                            height="380"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Dr. Ramya's Multispeciality Dental Clinic Location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Dr. Ramya's Dental Clinic</h5>
+                    <p class="small">Premium dental care with modern technology and compassionate approach.</p>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#treatments">Treatments</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Treatments</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Dental Implants</a></li>
+                        <li><a href="#">Root Canal</a></li>
+                        <li><a href="#">Smile Designing</a></li>
+                        <li><a href="#">Orthodontics</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Hours</h5>
+                    <p class="small">
+                        Monday – Sunday<br>
+                        10:00 AM – 8:30 PM
+                    </p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="footer-bottom text-center">
+                <p class="small mb-0">&copy; 2026 Dr. Ramya&#39;s Multispeciality Dental Clinic. All rights reserved.</p>
+                <p class="small mb-0 mt-2">Designed by <a href="#" class="footer-credit-link">Web2Hub Technologies</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Appointment Button -->
+   <a href="Appointment.html" class="floating-appointment-btn">
+    <i class="fas fa-calendar-check"></i>
+    <span>Book Now</span>
+</a>
+    <!-- Appointment Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Book an Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Treatment</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a treatment...</option>
+                                <option value="implants">Dental Implants</option>
+                                <option value="root-canal">Root Canal Treatment</option>
+                                <option value="smile-design">Smile Designing</option>
+                                <option value="orthodontics">Orthodontics</option>
+                                <option value="whitening">Teeth Whitening</option>
+                                <option value="pediatric">Pediatric Dentistry</option>
+                                <option value="crowns">Dental Crowns</option>
+                                <option value="extraction">Wisdom Tooth Extraction</option>
+                                <option value="cleaning">Dental Cleaning</option>
+                                <option value="consultation">General Consultation</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" rows="3" placeholder="Tell us about your dental needs..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Swiper Slider JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+
+    <!-- Home Page Only: Honeycomb Treatment Beam Interaction -->
+    <script>
+        (function () {
+            const hexCards = document.querySelectorAll('.hex-card');
+            const logo = document.getElementById('honeycombLogo');
+            if (!hexCards.length || !logo) return;
+
+            function activateHex(card) {
+                const index = card.getAttribute('data-index');
+                const beam = document.getElementById('beam-' + index);
+
+                hexCards.forEach(c => c.classList.remove('hex-active'));
+                document.querySelectorAll('.honeycomb-svg-layer line').forEach(l => {
+                    l.classList.remove('beam-active');
+                });
+
+                card.classList.add('hex-active');
+                if (beam) {
+                    // restart animation reliably
+                    void beam.getBoundingClientRect();
+                    beam.classList.add('beam-active');
+                }
+
+                logo.classList.remove('logo-pulse');
+                void logo.offsetWidth;
+                logo.classList.add('logo-pulse');
+            }
+
+            hexCards.forEach(card => {
+                card.addEventListener('click', () => activateHex(card));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        activateHex(card);
+                    }
+                });
+            });
+
+            // Gently highlight the first treatment shortly after load for a premium first impression
+            setTimeout(() => {
+                if (hexCards[0]) activateHex(hexCards[0]);
+            }, 1200);
+        })();
+    </script>
+</body>
+</html>

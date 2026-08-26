@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treatments - Dr. Ramya's Multispeciality Dental Clinic</title>
+    <meta name="description" content="Explore comprehensive dental treatments at Dr. Ramya's Multispeciality Dental Clinic in Coimbatore - implants, root canal, smile designing, pediatric dentistry and more.">
+ 
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+ 
+   <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+ 
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+ 
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/Treatments.css">
+ 
+    <!-- ============================================================
+         HONEYCOMB TREATMENTS REDESIGN — styles scoped to #treatments
+         (This is the only section of the page that has been redesigned;
+         everything else — navbar, footer, appointment button, other
+         sections — is untouched.)
+         ============================================================ -->
+    <style>
+        :root{
+            --td-primary:#0A6EBD;
+            --td-secondary:#00BFA6;
+            --td-accent:#4FC3F7;
+            --td-white:#FFFFFF;
+            --td-bg:#F7FBFF;
+        }
+ 
+        /* ---------- Section shell & animated background ---------- */
+        .honeycomb-section{
+            position:relative;
+            overflow:hidden;
+            padding:6rem 0 5rem;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(79,195,247,0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0,191,166,0.12) 0%, transparent 45%),
+                var(--td-bg);
+            isolation:isolate;
+        }
+        .honeycomb-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+        .hc-blob{
+            position:absolute; border-radius:50%;
+            filter:blur(60px);
+            opacity:0.35;
+            background:linear-gradient(135deg, var(--td-secondary), var(--td-accent));
+        }
+        .hc-blob.b1{ width:340px; height:340px; top:-100px; left:-100px; }
+        .hc-blob.b2{ width:260px; height:260px; bottom:-80px; right:-60px; background:linear-gradient(135deg, var(--td-primary), var(--td-accent)); }
+        .hc-blob.b3{ width:180px; height:180px; top:45%; left:48%; background:linear-gradient(135deg, var(--td-accent), var(--td-secondary)); opacity:.22; }
+ 
+        .hc-particle{
+            position:absolute; border-radius:50%;
+            background:var(--td-accent);
+            opacity:.5;
+        }
+        .hc-particle:nth-child(1){ width:8px;height:8px; top:18%; left:22%; animation:hcFloat1 9s ease-in-out infinite; }
+        .hc-particle:nth-child(2){ width:6px;height:6px; top:70%; left:12%; animation:hcFloat2 11s ease-in-out infinite; background:var(--td-secondary); }
+        .hc-particle:nth-child(3){ width:10px;height:10px; top:30%; right:15%; animation:hcFloat1 13s ease-in-out infinite; background:var(--td-primary); }
+        .hc-particle:nth-child(4){ width:5px;height:5px; top:80%; right:22%; animation:hcFloat2 10s ease-in-out infinite; }
+        .hc-particle:nth-child(5){ width:7px;height:7px; top:8%; right:38%; animation:hcFloat1 15s ease-in-out infinite; background:var(--td-secondary); }
+ 
+        @keyframes hcFloat1{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(18px,-24px); } }
+        @keyframes hcFloat2{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-16px,20px); } }
+ 
+        .hc-wave{ position:absolute; left:0; right:0; bottom:-2px; width:100%; height:80px; z-index:1; }
+ 
+        /* ---------- Section heading ---------- */
+        .honeycomb-section .section-heading{ position:relative; z-index:2; }
+ 
+        /* ---------- Honeycomb stage ---------- */
+        .honeycomb-stage{
+            position:relative;
+            z-index:2;
+            max-width:920px;
+            margin:2.5rem auto 0;
+        }
+        .honeycomb-wrap{
+            position:relative;
+            width:100%;
+            height:760px;
+            margin:0 auto;
+            --r1:190px;
+            --r2:345px;
+            --hex-w:190px;
+            --hex-h:212px;
+            animation:hiveFloat 9s ease-in-out infinite;
+        }
+        @keyframes hiveFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-12px); } }
+ 
+        .hex-lines { 
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%; 
+    z-index: 1; 
+    overflow: visible; 
+    /* ADD THIS LINE BELOW */
+    pointer-events: none; 
+}
+        .hex-lines line{
+            stroke:url(#hexLineGrad);
+            stroke-width:1.4;
+            stroke-dasharray:6 8;
+            opacity:.55;
+            animation:hcDash 6s linear infinite;
+        }
+        @keyframes hcDash{ to{ stroke-dashoffset:-140; } }
+ 
+        /* ---------- Center logo ---------- */
+        .hex-center{
+            position:absolute; top:50%; left:50%;
+            transform:translate(-50%,-50%);
+            width:150px; height:150px;
+            z-index:3;
+            display:flex; align-items:center; justify-content:center;
+        }
+        .hex-center-glow{
+            position:absolute; inset:-18px; border-radius:50%;
+            background:radial-gradient(circle, rgba(0,191,166,0.45) 0%, rgba(10,110,189,0.15) 55%, transparent 75%);
+            animation:centerPulse 3.2s ease-in-out infinite;
+        }
+        .hex-center-core{
+            position:relative; width:120px; height:120px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--td-primary), var(--td-secondary));
+            box-shadow:0 0 35px rgba(0,191,166,.55), 0 12px 30px rgba(10,110,189,.35), inset 0 0 20px rgba(255,255,255,.25);
+            color:#fff; font-size:2.6rem;
+            border:3px solid rgba(255,255,255,.55);
+        }
+        @keyframes centerPulse{
+            0%,100%{ transform:scale(1); opacity:.85; }
+            50%{ transform:scale(1.12); opacity:1; }
+        }
+ 
+        /* ---------- Hex slot (positioning only) ---------- */
+        .hex-slot{
+            position:absolute; top:50%; left:50%;
+            width:var(--hex-w); height:var(--hex-h);
+            transform:translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px))) scale(.4);
+            opacity:0;
+            z-index:2;
+        }
+        .hive-visible .hex-slot{
+            animation:hexAppear .65s cubic-bezier(.2,.8,.25,1) forwards;
+            animation-delay:var(--delay, 0s);
+        }
+        @keyframes hexAppear{
+            to{
+                opacity:1;
+                transform:translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px))) scale(1);
+            }
+        }
+ 
+        /* ---------- Hex card ---------- */
+        .hex-card{
+            position:relative;
+            width:100%; height:100%;
+            border:0; padding:0; margin:0; background:none;
+            cursor:pointer;
+            display:block;
+            transition:transform .4s cubic-bezier(.2,.8,.25,1), filter .4s ease, opacity .4s ease;
+            filter:drop-shadow(0 10px 18px rgba(10,110,189,0.18));
+        }
+        .hex-card:hover, .hex-card:focus-visible, .hex-card.is-selected{
+            transform:translateY(-14px) rotate(3deg) scale(1.06);
+            filter:drop-shadow(0 22px 30px rgba(0,191,166,0.4));
+            z-index:5;
+        }
+        .hex-card:focus-visible{ outline:3px solid var(--td-accent); outline-offset:6px; }
+        .hex-card.is-dimmed{
+            opacity:.4;
+            filter:drop-shadow(0 6px 10px rgba(10,110,189,0.1)) saturate(.75);
+            transform:scale(.96);
+        }
+ 
+        .hex-card-border{
+            position:absolute; inset:0;
+            clip-path:polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+            background:linear-gradient(120deg, var(--td-primary), var(--td-secondary), var(--td-accent), var(--td-primary));
+            background-size:280% 280%;
+            animation:borderShift 7s ease infinite;
+        }
+        .hex-card:hover .hex-card-border, .hex-card.is-selected .hex-card-border{ animation-duration:2.2s; }
+        .hex-card.is-selected .hex-card-border{
+            box-shadow:0 0 0 3px rgba(0,191,166,.55), 0 0 30px rgba(0,191,166,.55);
+        }
+        @keyframes borderShift{
+            0%{ background-position:0% 50%; }
+            50%{ background-position:100% 50%; }
+            100%{ background-position:0% 50%; }
+        }
+ 
+        .hex-card-inner{
+            position:absolute; inset:3px;
+            clip-path:polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+            background:rgba(255,255,255,0.62);
+            backdrop-filter:blur(16px);
+            -webkit-backdrop-filter:blur(16px);
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            text-align:center;
+            padding:1.1rem 1rem;
+            transition:background .35s ease;
+        }
+        .hex-card:hover .hex-card-inner, .hex-card.is-selected .hex-card-inner{ background:rgba(255,255,255,0.82); }
+ 
+        .hex-icon{
+            width:44px; height:44px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--td-primary), var(--td-secondary));
+            color:#fff; font-size:1.15rem;
+            margin-bottom:.5rem;
+            transition:transform .5s ease;
+            box-shadow:0 6px 14px rgba(10,110,189,.3);
+        }
+        .hex-card:hover .hex-icon, .hex-card.is-selected .hex-icon{ transform:rotate(360deg) scale(1.1); }
+ 
+        .hex-name{
+            font-family:'Poppins', sans-serif;
+            font-weight:600;
+            font-size:.92rem;
+            color:#08324f;
+            line-height:1.2;
+            margin-bottom:.3rem;
+        }
+        .hex-desc{
+            font-size:.72rem;
+            color:#3a5a72;
+            line-height:1.25;
+            display:-webkit-box;
+            
+            -webkit-box-orient:vertical;
+            overflow:hidden;
+        }
+        .hex-learn{
+            display:inline-flex; align-items:center; gap:.3rem;
+            font-size:.68rem; font-weight:600;
+            color:var(--td-primary);
+            margin-top:.5rem;
+            opacity:0; transform:translateY(4px);
+            transition:opacity .3s ease, transform .3s ease;
+        }
+        .hex-card:hover .hex-learn, .hex-card.is-selected .hex-learn{ opacity:1; transform:translateY(0); }
+        .hex-learn i{ font-size:.65rem; transition:transform .3s ease; }
+        .hex-card:hover .hex-learn i, .hex-card.is-selected .hex-learn i{ transform:translateX(3px); }
+ 
+        @media (prefers-reduced-motion: reduce){
+            .honeycomb-wrap, .hex-center-glow, .hex-card-border, .hc-particle{ animation:none !important; }
+        }
+ 
+        /* ---------- Responsive breakpoints for the ring layout ---------- */
+        @media (max-width:1199px){
+            .honeycomb-wrap{ height:640px; --r1:158px; --r2:280px; --hex-w:160px; --hex-h:180px; }
+            .hex-center{ width:130px; height:130px; }
+            .hex-center-core{ width:104px; height:104px; font-size:2.2rem; }
+        }
+        @media (max-width:991px){
+            .honeycomb-wrap{ height:540px; --r1:128px; --r2:224px; --hex-w:135px; --hex-h:152px; }
+            .hex-center{ width:108px; height:108px; }
+            .hex-center-core{ width:86px; height:86px; font-size:1.8rem; }
+            .hex-name{ font-size:.82rem; }
+            .hex-desc{ font-size:.66rem; }
+        }
+ 
+        /* ---------- Mobile: swipeable honeycomb carousel ---------- */
+        @media (max-width:767px){
+            .honeycomb-wrap{
+                height:auto;
+                display:flex;
+                align-items:center;
+                gap:1.1rem;
+                overflow-x:auto;
+                overflow-y:visible;
+                scroll-snap-type:x mandatory;
+                padding:1.5rem 1.25rem 2.5rem;
+                animation:none;
+                -webkit-overflow-scrolling:touch;
+            }
+            .honeycomb-wrap::-webkit-scrollbar{ height:6px; }
+            .honeycomb-wrap::-webkit-scrollbar-thumb{ background:var(--td-accent); border-radius:10px; }
+            .hex-lines{ display:none; }
+            .hex-center{
+                position:static; transform:none;
+                flex:0 0 auto; width:110px; height:110px;
+                scroll-snap-align:center;
+            }
+            .hex-slot{
+                position:static; transform:none !important;
+                flex:0 0 auto; width:150px; height:170px;
+                opacity:1; animation:none !important;
+                scroll-snap-align:center;
+            }
+        }
+ 
+        /* ============================================================
+           PREMIUM FLOATING TREATMENT POPUP
+           Replaces the old full-page centered modal. Anchored beside
+           or below the clicked hexagon; does not cover the whole page.
+           ============================================================ */
+        .hex-popup{
+            position:fixed;
+            z-index:1050;
+            width:328px;
+            max-width:calc(100vw - 24px);
+            max-height:min(560px, 78vh);
+            overflow-y:auto;
+            background:rgba(255,255,255,0.86);
+            backdrop-filter:blur(20px);
+            -webkit-backdrop-filter:blur(20px);
+            border-radius:22px;
+            padding:1.6rem 1.5rem 1.5rem;
+            box-shadow:0 25px 60px rgba(8,50,79,.28), 0 0 0 1px rgba(255,255,255,.4) inset;
+            opacity:0;
+            transform:translateY(14px) scale(.94);
+            transform-origin:top center;
+            transition:opacity .32s cubic-bezier(.2,.8,.25,1), transform .32s cubic-bezier(.2,.8,.25,1);
+            pointer-events:none;
+        }
+        .hex-popup::before{
+            content:"";
+            position:absolute; inset:0; border-radius:22px; padding:2px;
+            background:linear-gradient(135deg, var(--td-primary), var(--td-secondary), var(--td-accent));
+            -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite:xor;
+            mask-composite:exclude;
+            opacity:.55;
+            pointer-events:none;
+        }
+        .hex-popup.popup-open{
+            opacity:1;
+            transform:translateY(0) scale(1);
+            pointer-events:auto;
+        }
+        .hex-popup-close{
+            position:absolute; top:14px; right:14px;
+            width:32px; height:32px; border-radius:50%; border:0;
+            background:rgba(10,110,189,0.08);
+            color:#08324f; font-size:1.05rem; line-height:1;
+            display:flex; align-items:center; justify-content:center;
+            cursor:pointer; transition:transform .25s ease, background .25s ease, color .25s ease;
+        }
+        .hex-popup-close:hover{ transform:rotate(90deg); background:var(--td-secondary); color:#fff; }
+        .hex-popup-icon{
+            width:48px; height:48px; border-radius:14px;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--td-primary), var(--td-secondary));
+            color:#fff; font-size:1.3rem;
+            margin-bottom:.8rem;
+            box-shadow:0 8px 18px rgba(10,110,189,.3);
+        }
+        .hex-popup-title{
+            font-family:'Poppins', sans-serif;
+            font-weight:700; font-size:1.12rem; color:#08324f;
+            margin-bottom:.5rem; padding-right:1.5rem;
+        }
+        .hex-popup-desc{
+            font-size:.86rem; color:#3a5a72; line-height:1.6; margin-bottom:1rem;
+        }
+        .hex-popup-meta{
+            display:grid; grid-template-columns:1fr 1fr; gap:.7rem;
+            margin-bottom:1.1rem;
+        }
+        .hex-popup-meta .meta-item{
+            display:flex; align-items:flex-start; gap:.55rem;
+            background:rgba(10,110,189,0.06);
+            border-radius:12px; padding:.55rem .6rem;
+        }
+        .hex-popup-meta .meta-item.meta-full{ grid-column:1 / -1; }
+        .hex-popup-meta i{
+            width:26px; height:26px; border-radius:8px; flex:0 0 auto;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--td-primary), var(--td-accent)); color:#fff;
+            font-size:.75rem; margin-top:1px;
+        }
+        .hex-popup-meta strong{ display:block; font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; color:#08324f; }
+        .hex-popup-meta span{ font-size:.78rem; color:#3a5a72; line-height:1.3; }
+        .hex-popup-benefits{
+            list-style:none; padding:0; margin:0 0 1.2rem;
+        }
+        .hex-popup-benefits li{
+            position:relative; padding-left:1.5rem; font-size:.83rem; color:#3a5a72;
+            margin-bottom:.4rem; line-height:1.4;
+        }
+        .hex-popup-benefits li::before{
+            content:"\f00c"; font-family:"Font Awesome 6 Free"; font-weight:900;
+            position:absolute; left:0; top:1px; color:var(--td-secondary); font-size:.72rem;
+        }
+        .hex-popup-actions{ display:flex; flex-wrap:wrap; gap:.6rem; }
+        .btn-popup-book{
+            flex:1 1 auto;
+            display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+            background:linear-gradient(135deg, var(--td-primary), var(--td-secondary));
+            color:#fff; border:0; padding:.65rem 1.1rem; border-radius:50px;
+            font-weight:600; font-size:.85rem; cursor:pointer;
+            box-shadow:0 10px 20px rgba(10,110,189,.28);
+            transition:transform .25s ease, box-shadow .25s ease;
+        }
+        .btn-popup-book:hover{ transform:translateY(-2px); box-shadow:0 14px 26px rgba(0,191,166,.38); color:#fff; }
+        .btn-popup-more{
+            flex:1 1 auto;
+            display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+            background:transparent;
+            border:1.5px solid rgba(10,110,189,.3);
+            color:#08324f; padding:.65rem 1.1rem; border-radius:50px;
+            font-weight:600; font-size:.85rem; cursor:pointer;
+            transition:background .25s ease, border-color .25s ease;
+        }
+        .btn-popup-more:hover{ background:rgba(10,110,189,.08); border-color:var(--td-primary); }
+        .btn-popup-more i{ font-size:.72rem; transition:transform .3s ease; }
+        .btn-popup-more.expanded i{ transform:rotate(180deg); }
+        .hex-popup-extra{
+            max-height:0; overflow:hidden; opacity:0;
+            transition:max-height .45s ease, opacity .35s ease, margin-top .45s ease;
+        }
+        .hex-popup-extra.extra-open{
+            max-height:600px; opacity:1; margin-top:1.1rem;
+        }
+        .hex-popup-extra h6{
+            font-family:'Poppins', sans-serif; font-weight:600; font-size:.82rem;
+            color:#08324f; margin:.9rem 0 .4rem;
+        }
+        .hex-popup-extra h6:first-child{ margin-top:0; }
+        .hex-popup-extra p{ font-size:.82rem; color:#3a5a72; line-height:1.55; margin:0; }
+        .hex-popup-extra details{
+            border:1px solid rgba(10,110,189,0.14); border-radius:10px;
+            padding:.55rem .8rem; margin-bottom:.5rem; background:rgba(247,251,255,.7);
+        }
+        .hex-popup-extra summary{ cursor:pointer; font-weight:600; font-size:.8rem; color:#08324f; }
+        .hex-popup-extra details p{ margin:.4rem 0 0; }
+
+        @media (max-width:767px){
+            .hex-popup{
+                left:12px !important; right:12px !important;
+                bottom:12px !important; top:auto !important;
+                width:auto; max-width:none;
+                max-height:75vh;
+                transform:translateY(30px) scale(.98);
+                transform-origin:bottom center;
+            }
+            .hex-popup.popup-open{ transform:translateY(0) scale(1); }
+        }
+
+        @media (prefers-reduced-motion: reduce){
+            .hex-popup, .hex-popup-extra, .hex-card{ transition:none !important; }
+        }
+ 
+        /* ---------- Treatment detail panel (legacy — retained styles unused,
+             kept only in case other markup references them; safe to ignore) ---------- */
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+ 
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="clinic-logo">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <span class="ms-2 brand-text">Dr. Ramya's <span class="brand-highlight">Dentistry</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Treatments.html">Treatments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Testimonials.html#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact.html#contact">Contact</a>
+                    </li>
+                </ul>
+              <a href="Appointment.html" class="btn btn-primary mt-3">
+                      Book an Appointment
+                    </a>
+            </div>
+        </div>
+    </nav>
+ 
+    <!-- Page Hero Section -->
+    <section class="hero-section page-hero">
+        <div class="page-hero-pattern"></div>
+        <div class="floating-icons">
+            <div class="floating-icon" style="top: 20%; left: 8%; animation-delay: 0s;">
+                <i class="fas fa-tooth"></i>
+            </div>
+            <div class="floating-icon" style="top: 30%; right: 10%; animation-delay: 1s;">
+                <i class="fas fa-tooth"></i>
+            </div>
+            <div class="floating-icon" style="bottom: 15%; left: 14%; animation-delay: 2s;">
+                <i class="fas fa-tooth"></i>
+            </div>
+        </div>
+        <div class="container">
+            <div class="page-hero-content text-center" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-hero-title">Our Dental Treatments</h1>
+                <p class="page-hero-subtitle">Providing comprehensive, patient-focused dental care using modern technology and personalized treatment plans.</p>
+                <nav aria-label="breadcrumb" class="breadcrumb-custom">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Treatments</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Introduction Section -->
+    <section class="about-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="section-heading">
+                        <h2>Complete Dental Care Under One Roof</h2>
+                        <div class="heading-line mx-auto"></div>
+                    </div>
+                    <p class="section-description">
+                        At Dr. Ramya's Multispeciality Dental Clinic, we provide comprehensive dental care tailored to every patient's needs. From preventive dentistry to advanced restorative and cosmetic treatments, our focus is on delivering comfortable, ethical and high-quality care.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- ============================================================
+         REDESIGNED: Dental Treatments Section — Interactive Honeycomb
+         ============================================================ -->
+    <section id="treatments" class="honeycomb-section">
+        <div class="honeycomb-bg" aria-hidden="true">
+            <div class="hc-blob b1"></div>
+            <div class="hc-blob b2"></div>
+            <div class="hc-blob b3"></div>
+            <span class="hc-particle"></span>
+            <span class="hc-particle"></span>
+            <span class="hc-particle"></span>
+            <span class="hc-particle"></span>
+            <span class="hc-particle"></span>
+            <svg class="hc-wave" viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <path fill="#ffffff" fill-opacity="0.5" d="M0,32 C240,80 480,0 720,24 C960,48 1200,96 1440,40 L1440,80 L0,80 Z"></path>
+            </svg>
+        </div>
+ 
+        <div class="container position-relative">
+            <div class="section-heading text-center mb-3" data-aos="fade-up">
+                <span class="section-kicker d-block mx-auto" style="width:fit-content;">Explore Our Care</span>
+                <h2>A Treatment for Every Smile</h2>
+                <div class="heading-line mx-auto"></div>
+                <p class="text-muted small mt-3 mx-auto" style="max-width:520px;">Tap or click any treatment to explore benefits, procedure details, timelines and FAQs.</p>
+            </div>
+ 
+            <div class="honeycomb-stage">
+                <div class="honeycomb-wrap" id="honeycombWrap" role="list" aria-label="Dental treatments — select any to view details">
+                    <div class="hex-center" aria-hidden="true">
+                        <div class="hex-center-glow"></div>
+                        <div class="hex-center-core">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                    </div>
+                    <!-- .hex-slot cards are generated by JavaScript from the treatments data below -->
+                </div>
+                <svg class="hex-lines" id="hexLines" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="hexLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0A6EBD"></stop>
+                            <stop offset="50%" stop-color="#00BFA6"></stop>
+                            <stop offset="100%" stop-color="#4FC3F7"></stop>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Floating Treatment Popup (shared, positioned dynamically beside/below the selected hexagon).
+         Placed outside the honeycomb section (which has overflow:hidden) so the fixed-position popup is
+         never clipped. -->
+    <div class="hex-popup" id="hexPopup" role="dialog" aria-modal="false" aria-labelledby="hexPopupTitle" hidden>
+        <button class="hex-popup-close" id="hexPopupClose" type="button" aria-label="Close treatment details">
+            <i class="fas fa-xmark"></i>
+        </button>
+        <div class="hex-popup-icon" id="hexPopupIcon"><i></i></div>
+        <h4 class="hex-popup-title" id="hexPopupTitle"></h4>
+        <p class="hex-popup-desc" id="hexPopupDesc"></p>
+
+        <div class="hex-popup-meta">
+            <div class="meta-item meta-full">
+                <i class="fas fa-user-check" aria-hidden="true"></i>
+                <div><strong>Best For</strong><span id="hexPopupBestFor"></span></div>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-hourglass-half" aria-hidden="true"></i>
+                <div><strong>Duration</strong><span id="hexPopupDuration"></span></div>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-heart-circle-check" aria-hidden="true"></i>
+                <div><strong>Recovery</strong><span id="hexPopupRecovery"></span></div>
+            </div>
+        </div>
+
+        <ul class="hex-popup-benefits" id="hexPopupBenefits"></ul>
+
+        <div class="hex-popup-actions">
+            <button class="btn-popup-book" id="hexPopupBookBtn" type="button" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                <i class="fas fa-calendar-check" aria-hidden="true"></i> Book Appointment
+            </button>
+            <button class="btn-popup-more" id="hexPopupMoreBtn" type="button" aria-expanded="false">
+                Learn More <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="hex-popup-extra" id="hexPopupExtra">
+            <h6>Procedure</h6>
+            <p id="hexPopupProcedure"></p>
+            <h6>Frequently Asked Questions</h6>
+            <div id="hexPopupFaqs"></div>
+        </div>
+    </div>
+ 
+    <!-- Treatment Process Section -->
+    <section class="process-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Treatment Process</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+ 
+            <div class="process-timeline">
+                <div class="process-step" data-aos="fade-up" data-aos-delay="0">
+                    <div class="process-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="process-number">1</div>
+                    <h5 class="process-title">Consultation</h5>
+                </div>
+ 
+                <div class="process-connector"></div>
+ 
+                <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-icon">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </div>
+                    <div class="process-number">2</div>
+                    <h5 class="process-title">Diagnosis</h5>
+                </div>
+ 
+                <div class="process-connector"></div>
+ 
+                <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="process-number">3</div>
+                    <h5 class="process-title">Personalized Treatment Plan</h5>
+                </div>
+ 
+                <div class="process-connector"></div>
+ 
+                <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="process-number">4</div>
+                    <h5 class="process-title">Treatment Procedure</h5>
+                </div>
+ 
+                <div class="process-connector"></div>
+ 
+                <div class="process-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="process-number">5</div>
+                    <h5 class="process-title">Follow-Up Care</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Why Choose Our Dental Care Section -->
+    <section class="why-choose-us py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Why Choose Our Dental Care</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+ 
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h4 class="why-card-title">Modern Dental Equipment</h4>
+                        <p class="why-card-text">Advanced technology for precise diagnosis and effective, minimally invasive treatments.</p>
+                    </div>
+                </div>
+ 
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h4 class="why-card-title">Patient-Centered Care</h4>
+                        <p class="why-card-text">Every treatment plan is built around your comfort, concerns and long-term oral health.</p>
+                    </div>
+                </div>
+ 
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h4 class="why-card-title">Sterilized Environment</h4>
+                        <p class="why-card-text">Strict sterilization protocols maintained across every treatment room and instrument.</p>
+                    </div>
+                </div>
+ 
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h4 class="why-card-title">Comfortable Treatment</h4>
+                        <p class="why-card-text">A calm, welcoming clinic experience designed to ease dental anxiety.</p>
+                    </div>
+                </div>
+ 
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h4 class="why-card-title">Personalized Treatment Plans</h4>
+                        <p class="why-card-text">Treatment plans tailored to each patient's unique dental needs and goals.</p>
+                    </div>
+                </div>
+ 
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-scale-balanced"></i>
+                        </div>
+                        <h4 class="why-card-title">Ethical Dental Practices</h4>
+                        <p class="why-card-text">Honest diagnosis and transparent treatment planning, free from unnecessary procedures.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- FAQ Section -->
+    <section class="faq-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+ 
+            <div class="row justify-content-center">
+                <div class="col-lg-9" data-aos="fade-up">
+                    <div class="accordion faq-accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                                    How often should I visit the dentist?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We recommend a dental check-up every six months. Regular visits help us catch issues early, keep your teeth and gums healthy, and maintain your overall oral hygiene.
+                                </div>
+                            </div>
+                        </div>
+ 
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                                    Is Root Canal Treatment painful?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    With modern techniques and effective anesthesia, root canal treatment is generally comfortable. Most patients experience relief from pain rather than discomfort during the procedure.
+                                </div>
+                            </div>
+                        </div>
+ 
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                                    How long do dental implants last?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    With proper care and regular check-ups, dental implants can last many years, and often a lifetime. Good oral hygiene plays a key role in their longevity.
+                                </div>
+                            </div>
+                        </div>
+ 
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
+                                    Is teeth whitening safe?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, professional teeth whitening performed under expert supervision is safe and effective. We assess your oral health beforehand to ensure the treatment suits you.
+                                </div>
+                            </div>
+                        </div>
+ 
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
+                                    Do children need regular dental check-ups?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseFive" class="accordion-collapse collapse" aria-labelledby="faqHeadingFive" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, regular check-ups help monitor a child's dental development, prevent cavities, and build healthy oral hygiene habits from an early age.
+                                </div>
+                            </div>
+                        </div>
+ 
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingSix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSix" aria-expanded="false" aria-controls="faqCollapseSix">
+                                    How can I maintain good oral hygiene?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseSix" class="accordion-collapse collapse" aria-labelledby="faqHeadingSix" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Brush twice daily, floss regularly, limit sugary foods, and visit our clinic every six months for a professional cleaning and check-up.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Call To Action Section -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="cta-content text-center" data-aos="zoom-up">
+                <h2>Book Your Dental Consultation Today</h2>
+                <p>Take the first step towards a healthier and more confident smile with personalized dental care.</p>
+                <a href="appointment.html" class="btn btn-primary">
+  Book Appointment
+</a>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Dr. Ramya's Dental Clinic</h5>
+                    <p class="small">Premium dental care with modern technology and compassionate approach.</p>
+                </div>
+ 
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="treatments.html">Treatments</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+ 
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Treatments</h5>
+                    <ul class="footer-links">
+                        <li><a href="treatments.html#treatments">Dental Implants</a></li>
+                        <li><a href="treatments.html#treatments">Root Canal</a></li>
+                        <li><a href="treatments.html#treatments">Smile Designing</a></li>
+                        <li><a href="treatments.html#treatments">Orthodontics</a></li>
+                    </ul>
+                </div>
+ 
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Hours</h5>
+                    <p class="small">
+                        Monday – Sunday<br>
+                        10:00 AM – 8:30 PM
+                    </p>
+                </div>
+            </div>
+ 
+            <hr class="my-4">
+ 
+            <div class="footer-bottom text-center">
+                <p class="small mb-0">&copy; 2026 Dr. Ramya's Multispeciality Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+ 
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+ 
+    <!-- Floating Appointment Button -->
+    <a href="appointment.html" class="floating-appointment-btn">
+    <i class="fas fa-calendar-check"></i>
+    <span>Book Now</span>
+</a>
+ 
+    <!-- Appointment Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Book an Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Treatment</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a treatment...</option>
+                                <option value="general">General Dentistry</option>
+                                <option value="root-canal">Root Canal Treatment</option>
+                                <option value="implants">Dental Implants</option>
+                                <option value="whitening">Teeth Whitening</option>
+                                <option value="smile-design">Smile Designing</option>
+                                <option value="crowns">Dental Crowns &amp; Bridges</option>
+                                <option value="extraction">Tooth Extraction</option>
+                                <option value="pediatric">Pediatric Dentistry</option>
+                                <option value="gum-care">Gum Care</option>
+                                <option value="cleaning">Dental Cleaning &amp; Scaling</option>
+                                <option value="dentures">Dentures</option>
+                                <option value="cosmetic">Cosmetic Dentistry</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" rows="3" placeholder="Tell us about your dental needs..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ 
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+ 
+    <!-- Custom JS -->
+    <script src="assets/js/Treatments.js"></script>
+ 
+    <!-- ============================================================
+         HONEYCOMB TREATMENTS — data + interactivity
+         ============================================================ -->
+    <script>
+    (function () {
+        "use strict";
+ 
+        var TREATMENTS = [
+            {
+                id: "general", ring: 1, icon: "fas fa-tooth",
+                name: "General Dentistry", short: "Routine check-ups & preventive care",
+                description: "Comprehensive oral health check-ups, fillings and preventive treatments to keep small issues from becoming big ones.",
+                bestFor: "Patients seeking routine oral health monitoring and preventive care",
+                benefits: ["Early detection of cavities & issues", "Personalized preventive care plan", "Comfortable, thorough examination"],
+                procedure: "A full oral examination including digital diagnostics, cleaning, and any necessary fillings or minor restorative work, completed in a single, relaxed visit.",
+                duration: "30–45 minutes", recovery: "None — back to normal immediately",
+                faqs: [
+                    { q: "How often should I come in?", a: "We recommend a check-up every six months to catch problems early." },
+                    { q: "Does it hurt?", a: "A routine check-up is painless; any filling work uses local anesthesia for comfort." }
+                ]
+            },
+            {
+                id: "root-canal", ring: 1, icon: "fas fa-band-aid",
+                name: "Root Canal Treatment", short: "Pain-free infected tooth therapy",
+                description: "Advanced endodontic care that removes infection and saves your natural tooth, using modern techniques that make it far more comfortable than its reputation suggests.",
+                bestFor: "Patients with deep decay, infection, or persistent tooth pain",
+                benefits: ["Saves your natural tooth", "Relieves pain from infection", "Long-lasting with a crown"],
+                procedure: "The infected pulp is carefully removed, the canal is cleaned and sealed, then the tooth is typically capped with a crown for strength.",
+                duration: "60–90 minutes (1–2 visits)", recovery: "1–2 days of mild sensitivity",
+                faqs: [
+                    { q: "Is it really painful?", a: "With modern anesthesia, most patients feel relief from pain, not pain during treatment." },
+                    { q: "Will I need a crown after?", a: "Usually yes, to protect the treated tooth long-term." }
+                ]
+            },
+            {
+                id: "implants", ring: 1, icon: "fas fa-screwdriver-wrench",
+                name: "Dental Implants", short: "Permanent natural-looking replacement",
+                description: "A titanium root replacement topped with a lifelike crown — the closest thing to getting your natural tooth back.",
+                bestFor: "Patients missing one or more teeth who want a permanent solution",
+                benefits: ["Looks & feels like a natural tooth", "Preserves surrounding jawbone", "Built to last with proper care"],
+                procedure: "The implant post is placed into the jawbone, allowed to heal and fuse with the bone, then fitted with a custom crown.",
+                duration: "1–2 hours per implant; healing takes months", recovery: "3–6 months for full integration",
+                faqs: [
+                    { q: "How long do implants last?", a: "With good oral hygiene, implants can last a lifetime." },
+                    { q: "Is the procedure painful?", a: "It's done under local anesthesia; mild discomfort afterward is managed with medication." }
+                ]
+            },
+            {
+                id: "whitening", ring: 1, icon: "fas fa-sun",
+                name: "Teeth Whitening", short: "Brighter smile in one visit",
+                description: "Professional-grade whitening that lifts stains safely and effectively — noticeably brighter in a single session.",
+                bestFor: "Patients wanting a quick, noticeable brightness boost before an event or as part of a smile refresh",
+                benefits: ["Visible results in one visit", "Safe, dentist-supervised formula", "Long-lasting brightness"],
+                procedure: "Gums are protected, a professional whitening gel is applied and activated, typically in two to three short cycles.",
+                duration: "45–60 minutes", recovery: "Mild sensitivity for a day, no downtime",
+                faqs: [
+                    { q: "How white will my teeth get?", a: "Most patients see several shades of improvement in one session." },
+                    { q: "Is it safe for enamel?", a: "Yes, when performed under professional supervision as we do." }
+                ]
+            },
+            {
+                id: "smile-design", ring: 1, icon: "fas fa-face-smile-beam",
+                name: "Smile Designing", short: "Custom aesthetic transformation",
+                description: "A tailored combination of cosmetic treatments — from veneers to contouring — designed around your face and goals.",
+                bestFor: "Patients seeking a complete, personalized smile transformation",
+                benefits: ["Fully personalized smile plan", "Combines multiple cosmetic techniques", "Natural, camera-ready results"],
+                procedure: "Digital smile mapping identifies the ideal shape and shade, followed by treatments such as veneers, bonding or whitening to match the plan.",
+                duration: "Varies — 1 to several visits", recovery: "Minimal to none, depending on treatments chosen",
+                faqs: [
+                    { q: "How do you decide the design?", a: "We use digital imaging to preview your new smile before any treatment begins." },
+                    { q: "Is it reversible?", a: "Some techniques like bonding are reversible; veneers are a more permanent commitment." }
+                ]
+            },
+            {
+                id: "crowns", ring: 1, icon: "fas fa-crown",
+                name: "Dental Crowns & Bridges", short: "Durable, natural-looking restorations",
+                description: "Custom-crafted crowns and bridges that restore strength, function and appearance to damaged or missing teeth.",
+                bestFor: "Patients with cracked, weakened, or heavily filled teeth needing reinforcement",
+                benefits: ["Restores full chewing function", "Matches natural tooth color", "Protects weakened teeth"],
+                procedure: "The tooth is shaped, an impression taken, and a custom crown or bridge is fitted and cemented for a precise, comfortable bite.",
+                duration: "2 visits, about 1 hour each", recovery: "1–2 days mild sensitivity",
+                faqs: [
+                    { q: "How long do crowns last?", a: "Typically 10–15 years or more with good care." },
+                    { q: "Will it match my other teeth?", a: "Yes, shade and shape are custom-matched to blend in naturally." }
+                ]
+            },
+            {
+                id: "extraction", ring: 2, icon: "fas fa-hand-holding-medical",
+                name: "Tooth Extraction", short: "Safe, comfortable tooth removal",
+                description: "Gentle removal of damaged, impacted or problematic teeth, with clear aftercare guidance for smooth healing.",
+                bestFor: "Patients with severely damaged, impacted, or non-restorable teeth",
+                benefits: ["Relieves pain from damaged teeth", "Prevents further oral health issues", "Quick, comfortable procedure"],
+                procedure: "The tooth is numbed and carefully removed; sutures are placed if needed and detailed aftercare instructions are provided.",
+                duration: "20–40 minutes", recovery: "3–7 days",
+                faqs: [
+                    { q: "Will it hurt afterward?", a: "Some soreness is normal for a few days and is managed with medication." },
+                    { q: "When can I eat normally?", a: "Soft foods are recommended for the first 2–3 days." }
+                ]
+            },
+            {
+                id: "pediatric", ring: 2, icon: "fas fa-child",
+                name: "Pediatric Dentistry", short: "Gentle care for little smiles",
+                description: "A friendly, fear-free approach to children's dental health that builds confidence and lifelong good habits.",
+                bestFor: "Children needing gentle, age-appropriate dental care",
+                benefits: ["Fun, low-anxiety environment", "Early habit-building guidance", "Age-appropriate preventive care"],
+                procedure: "A gentle check-up and cleaning, with playful explanations that help children feel comfortable and in control.",
+                duration: "20–30 minutes", recovery: "None",
+                faqs: [
+                    { q: "At what age should my child start visiting?", a: "We recommend a first visit by age one, or when the first tooth appears." },
+                    { q: "How do you handle nervous kids?", a: "We use a gentle, playful approach and go at your child's pace." }
+                ]
+            },
+            {
+                id: "gum-care", ring: 2, icon: "fas fa-heart-pulse",
+                name: "Gum Care", short: "Healthy gums, healthy smile",
+                description: "Diagnosis and treatment for gum disease, protecting the foundation your teeth depend on.",
+                bestFor: "Patients experiencing bleeding, swollen, or receding gums",
+                benefits: ["Prevents tooth loss from gum disease", "Reduces inflammation & bleeding", "Improves overall oral health"],
+                procedure: "A periodontal exam measures gum health, followed by deep cleaning (scaling & root planing) where needed.",
+                duration: "30–60 minutes", recovery: "1–3 days mild tenderness",
+                faqs: [
+                    { q: "How do I know if I have gum disease?", a: "Bleeding, swelling or receding gums are common early signs." },
+                    { q: "Is deep cleaning painful?", a: "We use local anesthesia to keep the procedure comfortable." }
+                ]
+            },
+            {
+                id: "cleaning", ring: 2, icon: "fas fa-pump-soap",
+                name: "Dental Cleaning & Scaling", short: "Deep clean, fresh & healthy",
+                description: "Professional scaling to remove plaque and tartar buildup that brushing alone can't reach.",
+                bestFor: "Patients due for routine maintenance or with visible plaque and tartar buildup",
+                benefits: ["Removes stubborn plaque & tartar", "Freshens breath", "Prevents cavities & gum disease"],
+                procedure: "Ultrasonic scaling removes buildup above and below the gumline, followed by polishing for a smooth, fresh finish.",
+                duration: "30–45 minutes", recovery: "None",
+                faqs: [
+                    { q: "How often should I get scaling done?", a: "Every six months is ideal for most patients." },
+                    { q: "Does scaling damage enamel?", a: "No, it safely removes buildup without harming healthy enamel." }
+                ]
+            },
+            {
+                id: "dentures", ring: 2, icon: "fas fa-teeth",
+                name: "Dentures", short: "Comfortable, natural-looking fit",
+                description: "Custom removable dentures that restore your smile, bite and confidence with a comfortable, natural fit.",
+                bestFor: "Patients missing multiple or all teeth who need a removable solution",
+                benefits: ["Restores full smile & function", "Custom-fitted for comfort", "Natural appearance"],
+                procedure: "Impressions and bite measurements are taken to craft dentures custom-fitted to your mouth, with adjustments for a comfortable fit.",
+                duration: "Multiple visits over 2–4 weeks", recovery: "1–2 weeks adjustment period",
+                faqs: [
+                    { q: "Will dentures feel strange at first?", a: "Some adjustment is normal for the first couple of weeks." },
+                    { q: "How long do dentures last?", a: "Typically 5–10 years with proper care." }
+                ]
+            },
+            {
+                id: "cosmetic", ring: 2, icon: "fas fa-wand-magic-sparkles",
+                name: "Cosmetic Dentistry", short: "Enhance your smile's beauty",
+                description: "A full range of cosmetic techniques — veneers, bonding, contouring — to enhance your smile's natural beauty.",
+                bestFor: "Patients looking to refine and enhance their smile's appearance",
+                benefits: ["Improves smile aesthetics", "Boosts confidence", "Minimally invasive options available"],
+                procedure: "After a smile consultation, treatments such as veneers, bonding or contouring are applied to achieve your desired look.",
+                duration: "Varies by treatment", recovery: "Minimal to none",
+                faqs: [
+                    { q: "Which cosmetic option is right for me?", a: "We'll recommend the best fit during a personalized consultation." },
+                    { q: "Are results permanent?", a: "Some, like veneers, are long-term; others, like bonding, may need occasional touch-ups." }
+                ]
+            }
+        ];
+ 
+        var wrap = document.getElementById("honeycombWrap");
+        var section = document.getElementById("treatments");
+        var linesSvg = document.getElementById("hexLines");
+        var popup = document.getElementById("hexPopup");
+        var popupClose = document.getElementById("hexPopupClose");
+        var popupMoreBtn = document.getElementById("hexPopupMoreBtn");
+        var popupExtra = document.getElementById("hexPopupExtra");
+        var popupBookBtn = document.getElementById("hexPopupBookBtn");
+        var activeCard = null;
+        var lastFocused = null;
+ 
+        if (!wrap || !section) { return; }
+ 
+        var slots = [];
+ 
+        function buildHive() {
+            var frag = document.createDocumentFragment();
+            TREATMENTS.forEach(function (t, i) {
+                var slot = document.createElement("div");
+                slot.className = "hex-slot";
+                slot.setAttribute("data-ring", t.ring);
+                slot.setAttribute("role", "listitem");
+ 
+                var card = document.createElement("button");
+                card.type = "button";
+                card.className = "hex-card";
+                card.setAttribute("data-id", t.id);
+                card.setAttribute("aria-label", t.name + " — view treatment details");
+                card.setAttribute("aria-expanded", "false");
+ 
+                card.innerHTML =
+                    '<span class="hex-card-border" aria-hidden="true"></span>' +
+                    '<span class="hex-card-inner">' +
+                    '<span class="hex-icon" aria-hidden="true"><i class="' + t.icon + '"></i></span>' +
+                    '<span class="hex-name">' + t.name + '</span>' +
+                    '<span class="hex-desc">' + t.short + '</span>' +
+                    '<span class="hex-learn">View Details <i class="fas fa-arrow-right" aria-hidden="true"></i></span>' +
+                    '</span>';
+ 
+                slot.appendChild(card);
+                frag.appendChild(slot);
+                slots.push({ el: slot, ring: t.ring, index: i });
+            });
+            wrap.appendChild(frag);
+        }
+ 
+        function readVar(name, fallback) {
+            var v = parseFloat(getComputedStyle(wrap).getPropertyValue(name));
+            return isNaN(v) ? fallback : v;
+        }
+ 
+        function layoutHive() {
+            var isMobile = window.matchMedia("(max-width: 767px)").matches;
+            if (isMobile) {
+                if (linesSvg) { linesSvg.innerHTML = linesSvg.querySelector("defs") ? linesSvg.querySelector("defs").outerHTML : ""; }
+                return;
+            }
+ 
+            var r1 = readVar("--r1", 190);
+            var r2 = readVar("--r2", 345);
+ 
+            var ring1 = slots.filter(function (s) { return s.ring === 1; });
+            var ring2 = slots.filter(function (s) { return s.ring === 2; });
+ 
+            var linePoints = [];
+ 
+            ring1.forEach(function (s, i) {
+                var angle = (i * 60) * Math.PI / 180;
+                var x = Math.cos(angle) * r1;
+                var y = Math.sin(angle) * r1;
+                s.el.style.setProperty("--x", x.toFixed(1) + "px");
+                s.el.style.setProperty("--y", y.toFixed(1) + "px");
+                s.el.style.setProperty("--delay", (i * 0.08).toFixed(2) + "s");
+                linePoints.push({ x: x, y: y });
+            });
+ 
+            ring2.forEach(function (s, i) {
+                var angle = (i * 60 + 30) * Math.PI / 180;
+                var x = Math.cos(angle) * r2;
+                var y = Math.sin(angle) * r2;
+                s.el.style.setProperty("--x", x.toFixed(1) + "px");
+                s.el.style.setProperty("--y", y.toFixed(1) + "px");
+                s.el.style.setProperty("--delay", (0.5 + i * 0.08).toFixed(2) + "s");
+                linePoints.push({ x: x, y: y });
+            });
+ 
+            drawLines(linePoints);
+        }
+ 
+        function drawLines(points) {
+            if (!linesSvg) { return; }
+            var defs = linesSvg.querySelector("defs");
+            var half = wrap.clientWidth / 2;
+            var halfH = wrap.clientHeight / 2;
+            var markup = defs ? defs.outerHTML : "";
+            points.forEach(function (p) {
+                markup += '<line x1="' + half + '" y1="' + halfH + '" x2="' + (half + p.x) + '" y2="' + (halfH + p.y) + '"></line>';
+            });
+            linesSvg.innerHTML = markup;
+        }
+ 
+        var resizeTimer;
+        window.addEventListener("resize", function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+                layoutHive();
+                if (activeCard && !popup.hidden) { positionPopup(activeCard); }
+            }, 150);
+        });
+ 
+        // Entrance animation trigger
+        if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        section.classList.add("hive-visible");
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            io.observe(section);
+        } else {
+            section.classList.add("hive-visible");
+        }
+ 
+        // ---------- Floating popup ----------
+        function populatePopup(t) {
+            var iconEl = document.getElementById("hexPopupIcon").querySelector("i");
+            iconEl.className = t.icon;
+            document.getElementById("hexPopupTitle").textContent = t.name;
+            document.getElementById("hexPopupDesc").textContent = t.description;
+            document.getElementById("hexPopupBestFor").textContent = t.bestFor;
+            document.getElementById("hexPopupDuration").textContent = t.duration;
+            document.getElementById("hexPopupRecovery").textContent = t.recovery;
+
+            var benefitsEl = document.getElementById("hexPopupBenefits");
+            benefitsEl.innerHTML = "";
+            t.benefits.forEach(function (b) {
+                var li = document.createElement("li");
+                li.textContent = b;
+                benefitsEl.appendChild(li);
+            });
+
+            document.getElementById("hexPopupProcedure").textContent = t.procedure;
+
+            var faqsEl = document.getElementById("hexPopupFaqs");
+            faqsEl.innerHTML = "";
+            t.faqs.forEach(function (f) {
+                var d = document.createElement("details");
+                var s = document.createElement("summary");
+                s.textContent = f.q;
+                var p = document.createElement("p");
+                p.textContent = f.a;
+                d.appendChild(s);
+                d.appendChild(p);
+                faqsEl.appendChild(d);
+            });
+
+            popupBookBtn.setAttribute("data-treatment", t.id);
+        }
+
+        function positionPopup(cardEl) {
+            var isMobile = window.matchMedia("(max-width: 767px)").matches;
+            if (isMobile) {
+                popup.style.top = "";
+                popup.style.left = "";
+                return;
+            }
+
+            var rect = cardEl.getBoundingClientRect();
+            var margin = 16;
+            var popupWidth = 328;
+            var estHeight = Math.min(popup.scrollHeight || 420, window.innerHeight * 0.78);
+
+            // Horizontal: center on the card, clamped to viewport
+            var left = rect.left + rect.width / 2 - popupWidth / 2;
+            left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
+
+            // Vertical: prefer below the card; flip above if not enough room
+            var spaceBelow = window.innerHeight - rect.bottom;
+            var top;
+            if (spaceBelow >= estHeight + margin || spaceBelow >= rect.top) {
+                top = rect.bottom + 14;
+                if (top + estHeight > window.innerHeight - margin) {
+                    top = Math.max(margin, window.innerHeight - estHeight - margin);
+                }
+            } else {
+                top = rect.top - estHeight - 14;
+                if (top < margin) { top = margin; }
+            }
+
+            popup.style.left = left + "px";
+            popup.style.top = top + "px";
+        }
+
+        function setSelectedState(cardEl) {
+            var allCards = wrap.querySelectorAll(".hex-card");
+            allCards.forEach(function (c) {
+                if (c === cardEl) {
+                    c.classList.add("is-selected");
+                    c.classList.remove("is-dimmed");
+                    c.setAttribute("aria-expanded", "true");
+                } else {
+                    c.classList.remove("is-selected");
+                    c.classList.add("is-dimmed");
+                    c.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        function clearSelectedState() {
+            var allCards = wrap.querySelectorAll(".hex-card");
+            allCards.forEach(function (c) {
+                c.classList.remove("is-selected", "is-dimmed");
+                c.setAttribute("aria-expanded", "false");
+            });
+        }
+
+        function openPopup(cardEl) {
+            var id = cardEl.getAttribute("data-id");
+            var t = TREATMENTS.filter(function (x) { return x.id === id; })[0];
+            if (!t) { return; }
+
+            lastFocused = cardEl;
+            activeCard = cardEl;
+
+            populatePopup(t);
+            setSelectedState(cardEl);
+
+            popupExtra.classList.remove("extra-open");
+            popupMoreBtn.classList.remove("expanded");
+            popupMoreBtn.setAttribute("aria-expanded", "false");
+
+            popup.hidden = false;
+            positionPopup(cardEl);
+
+            requestAnimationFrame(function () {
+                popup.classList.add("popup-open");
+            });
+        }
+
+        function closePopup() {
+            if (popup.hidden) { return; }
+            popup.classList.remove("popup-open");
+            clearSelectedState();
+            activeCard = null;
+            setTimeout(function () {
+                popup.hidden = true;
+            }, 320);
+        }
+
+        wrap.addEventListener("click", function (e) {
+            var card = e.target.closest ? e.target.closest(".hex-card") : null;
+            if (!card) { return; }
+            createRipple(card, e);
+            if (activeCard === card && !popup.hidden) {
+                closePopup();
+            } else {
+                openPopup(card);
+            }
+        });
+
+        wrap.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                var card = e.target.closest ? e.target.closest(".hex-card") : null;
+                if (card) {
+                    e.preventDefault();
+                    openPopup(card);
+                }
+            }
+        });
+
+        function createRipple(card, evt) {
+            var ripple = document.createElement("span");
+            ripple.style.position = "absolute";
+            ripple.style.left = "50%";
+            ripple.style.top = "50%";
+            ripple.style.width = "10px";
+            ripple.style.height = "10px";
+            ripple.style.marginLeft = "-5px";
+            ripple.style.marginTop = "-5px";
+            ripple.style.borderRadius = "50%";
+            ripple.style.background = "rgba(0,191,166,0.45)";
+            ripple.style.pointerEvents = "none";
+            ripple.style.transform = "scale(0)";
+            ripple.style.transition = "transform .6s ease, opacity .6s ease";
+            ripple.style.zIndex = "6";
+            card.appendChild(ripple);
+            requestAnimationFrame(function () {
+                ripple.style.transform = "scale(22)";
+                ripple.style.opacity = "0";
+            });
+            setTimeout(function () { ripple.remove(); }, 650);
+        }
+
+        if (popupClose) { popupClose.addEventListener("click", closePopup); }
+        if (popupBookBtn) { popupBookBtn.addEventListener("click", closePopup); }
+
+        if (popupMoreBtn) {
+            popupMoreBtn.addEventListener("click", function () {
+                var isOpen = popupExtra.classList.toggle("extra-open");
+                popupMoreBtn.classList.toggle("expanded", isOpen);
+                popupMoreBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                if (activeCard) {
+                    requestAnimationFrame(function () { positionPopup(activeCard); });
+                }
+            });
+        }
+
+        document.addEventListener("click", function (e) {
+            if (popup.hidden) { return; }
+            var withinPopup = popup.contains(e.target);
+            var onHexCard = e.target.closest ? e.target.closest(".hex-card") : null;
+            if (!withinPopup && !onHexCard) {
+                closePopup();
+            }
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !popup.hidden) { closePopup(); }
+        });
+
+        buildHive();
+        layoutHive();
+    })();
+    </script>
+</body>
+</html>

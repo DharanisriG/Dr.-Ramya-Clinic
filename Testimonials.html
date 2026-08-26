@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Testimonials - Dr. Ramya's Multispeciality Dental Clinic</title>
+    <meta name="description" content="Read real patient testimonials and reviews for Dr. Ramya's Multispeciality Dental Clinic in Coimbatore - ethical, comfortable and personalized dental care.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/Testimonials.css">
+
+    <!-- Hanging Testimonial Board — scoped styles for this page only -->
+    <style>
+        .hanging-testimonials-section{
+            position:relative;
+            overflow:hidden;
+            background:linear-gradient(180deg, var(--bg-light) 0%, #eef6f5 100%);
+            padding-bottom:4.5rem;
+        }
+        .hanging-testimonials-section .hbg-blob{
+            position:absolute; border-radius:50%; filter:blur(90px); opacity:.28; z-index:0;
+            animation:hbg-float 11s ease-in-out infinite;
+        }
+        .hanging-testimonials-section .hbg-blob-1{ width:320px; height:320px; background:var(--accent-teal); top:-90px; left:-70px; }
+        .hanging-testimonials-section .hbg-blob-2{ width:280px; height:280px; background:var(--primary-blue); bottom:-80px; right:-60px; animation-delay:2.4s; }
+        @keyframes hbg-float{
+            0%,100%{ transform:translate(0,0) scale(1); }
+            50%{ transform:translate(20px,-16px) scale(1.06); }
+        }
+
+        .hanging-board{
+            position:relative;
+            z-index:1;
+            display:flex;
+            flex-direction:column;
+            gap:5rem;
+            padding-top:1.5rem;
+        }
+
+        .thread-row{
+            position:relative;
+            display:flex;
+            align-items:flex-start;
+            justify-content:space-around;
+            flex-wrap:wrap;
+            row-gap:3.5rem;
+            padding-top:1.25rem;
+        }
+        .thread-row::before{
+            content:"";
+            position:absolute;
+            top:0; left:2%; right:2%;
+            height:2px;
+            background:linear-gradient(90deg, rgba(31,41,55,.05), rgba(31,41,55,.35) 12%, rgba(31,41,55,.35) 88%, rgba(31,41,55,.05));
+            box-shadow:0 1px 2px rgba(0,0,0,.08);
+            border-radius:2px;
+        }
+        .thread-row.thread-row-offset{ margin-left:6%; }
+
+        .hanging-card-wrap{
+            position:relative;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            width:250px;
+            max-width:80vw;
+            z-index:2;
+        }
+        .hanging-pin{
+            width:13px; height:13px; border-radius:50%;
+            background:radial-gradient(circle at 32% 30%, #ffffff, var(--accent-teal) 55%, #045b52 100%);
+            box-shadow:0 3px 6px rgba(0,0,0,.35), 0 0 0 2px rgba(255,255,255,.5) inset;
+            position:relative;
+            top:-6px;
+            z-index:4;
+            flex-shrink:0;
+        }
+
+        .swing-unit{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            transform-origin:top center;
+            animation:gentle-sway var(--sway-duration, 6s) ease-in-out infinite;
+            animation-delay:var(--sway-delay, 0s);
+            will-change:transform;
+        }
+        @keyframes gentle-sway{
+            0%,100%{ transform:rotate(calc(-1 * var(--sway-amount, 2deg))); }
+            50%{ transform:rotate(var(--sway-amount, 2deg)); }
+        }
+
+        .hanging-string{
+            width:2px;
+            height:var(--string-length, 46px);
+            background:linear-gradient(to bottom, rgba(31,41,55,.5), rgba(31,41,55,.18));
+            margin-top:-2px;
+        }
+
+        .hanging-card{
+            width:100%;
+            margin-top:-1px;
+            background:rgba(255,255,255,.68);
+            backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+            border:1px solid rgba(255,255,255,.65);
+            border-radius:20px;
+            padding:1.9rem 1.6rem 1.6rem;
+            text-align:center;
+            box-shadow:0 16px 34px rgba(0,94,184,.14);
+            transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s ease, background .5s ease;
+            position:relative;
+        }
+        .hanging-card::before{
+            content:"";
+            position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+            width:16px; height:16px; border-radius:3px;
+            background:linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+            box-shadow:0 3px 8px rgba(0,0,0,.3);
+            rotate:45deg;
+        }
+        .hanging-card .stars{
+            color:#f5b301;
+            font-size:1.05rem;
+            letter-spacing:.25rem;
+            margin-bottom:.9rem;
+        }
+        .hanging-card .hanging-text{
+            font-size:.95rem;
+            color:var(--dark-text);
+            line-height:1.75;
+            font-style:italic;
+            margin-bottom:1.2rem;
+            min-height:5.2em;
+        }
+        .hanging-card .hanging-name{
+            font-weight:700;
+            font-size:.98rem;
+            color:var(--primary-blue);
+            margin:0;
+            position:relative;
+            display:inline-block;
+            padding-top:.75rem;
+        }
+        .hanging-card .hanging-name::before{
+            content:"";
+            position:absolute; top:0; left:50%; transform:translateX(-50%);
+            width:34px; height:2px;
+            background:linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+            border-radius:2px;
+        }
+
+        .hanging-card-wrap:hover .swing-unit{
+            animation:hover-sway 1.7s ease-in-out infinite;
+        }
+        @keyframes hover-sway{
+            0%,100%{ transform:rotate(-6deg); }
+            50%{ transform:rotate(6deg); }
+        }
+        .hanging-card-wrap:hover .hanging-card{
+            transform:translateY(-12px) scale(1.035);
+            box-shadow:0 28px 55px rgba(0,184,169,.32), 0 0 0 1px rgba(0,184,169,.25), 0 0 30px rgba(0,184,169,.25);
+            background:rgba(255,255,255,.88);
+        }
+
+        /* Staggered zigzag string lengths per position */
+        .hanging-card-wrap[data-zig="short"]{ --string-length:34px; }
+        .hanging-card-wrap[data-zig="long"]{ --string-length:78px; }
+        .hanging-card-wrap[data-zig="mid"]{ --string-length:56px; }
+
+        /* Gentle variety in sway so cards don't move in sync */
+        .hanging-card-wrap:nth-of-type(3n+1) .swing-unit{ --sway-duration:6.5s; --sway-amount:2deg; }
+        .hanging-card-wrap:nth-of-type(3n+2) .swing-unit{ --sway-duration:7.2s; --sway-amount:1.6deg; }
+        .hanging-card-wrap:nth-of-type(3n+3) .swing-unit{ --sway-duration:5.8s; --sway-amount:2.3deg; }
+
+        @media (prefers-reduced-motion: reduce){
+            .swing-unit, .hanging-card-wrap:hover .swing-unit{ animation:none; }
+        }
+
+        @media (max-width: 767px){
+            .hanging-board{ gap:3rem; }
+            .thread-row{
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+                gap:2.75rem;
+                row-gap:2.75rem;
+            }
+            .thread-row::before{ display:none; }
+            .thread-row.thread-row-offset{ margin-left:0; }
+            .hanging-card-wrap{ width:88%; max-width:340px; }
+            .hanging-card-wrap[data-zig]{ --string-length:34px; }
+            .hanging-pin{ top:-4px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="clinic-logo">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <span class="ms-2 brand-text">Dr. Ramya's <span class="brand-highlight">Dentistry</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Treatments.html">Treatments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Testimonials.html">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact.html#contact">Contact</a>
+                    </li>
+                </ul>
+                 <a href="Appointment.html" class="btn btn-primary mt-3">
+                      Book an Appointment
+                    </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="hero-section page-hero">
+        <div class="page-hero-pattern"></div>
+        <div class="floating-icons">
+            <div class="floating-icon" style="top: 20%; left: 8%; animation-delay: 0s;">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="floating-icon" style="top: 30%; right: 10%; animation-delay: 1s;">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="floating-icon" style="bottom: 15%; left: 14%; animation-delay: 2s;">
+                <i class="fas fa-star"></i>
+            </div>
+        </div>
+        <div class="container">
+            <div class="page-hero-content text-center" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-hero-title">Patient Testimonials</h1>
+                <p class="page-hero-subtitle">Real experiences from patients who trusted Dr. Ramya's Multispeciality Dental Clinic for their dental care.</p>
+                <nav aria-label="breadcrumb" class="breadcrumb-custom">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Testimonials</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="about-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="section-heading">
+                        <h2>Smiles That Speak For Themselves</h2>
+                        <div class="heading-line mx-auto"></div>
+                    </div>
+                    <p class="section-description">
+                        Every review reflects our commitment to ethical, patient-focused dental care. From the first consultation to the final follow-up, we focus on comfort, clear communication and treatment you can trust - and our patients' words say it best.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hanging Testimonial Board -->
+    <section class="testimonials-section hanging-testimonials-section py-5">
+        <div class="hbg-blob hbg-blob-1"></div>
+        <div class="hbg-blob hbg-blob-2"></div>
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>What Our Patients Say</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="hanging-board" data-aos="fade-up">
+                <!-- Thread Row 1 -->
+                <div class="thread-row">
+                    <div class="hanging-card-wrap" data-zig="short">
+                        <span class="hanging-pin"></span>
+                        <div class="swing-unit">
+                            <div class="hanging-string"></div>
+                            <div class="hanging-card">
+                                <div class="stars">★★★★★</div>
+                                <p class="hanging-text">"I was extremely nervous before my treatment, but Dr. Ramya explained everything patiently. The entire procedure was painless and comfortable."</p>
+                                <h6 class="hanging-name">Priya S.</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hanging-card-wrap" data-zig="long">
+                        <span class="hanging-pin"></span>
+                        <div class="swing-unit">
+                            <div class="hanging-string"></div>
+                            <div class="hanging-card">
+                                <div class="stars">★★★★★</div>
+                                <p class="hanging-text">"My dental implant looks and feels completely natural. Dr. Ramya's precision and care throughout the process gave me full confidence."</p>
+                                <h6 class="hanging-name">Arun K.</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hanging-card-wrap" data-zig="mid">
+                        <span class="hanging-pin"></span>
+                        <div class="swing-unit">
+                            <div class="hanging-string"></div>
+                            <div class="hanging-card">
+                                <div class="stars">★★★★★</div>
+                                <p class="hanging-text">"The teeth whitening results were amazing and completely safe. The clinic is spotless and the staff made me feel very comfortable."</p>
+                                <h6 class="hanging-name">Madhavi N.</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hanging-card-wrap" data-zig="long">
+                        <span class="hanging-pin"></span>
+                        <div class="swing-unit">
+                            <div class="hanging-string"></div>
+                            <div class="hanging-card">
+                                <div class="stars">★★★★★</div>
+                                <p class="hanging-text">"My smile designing treatment completely changed my confidence. Dr. Ramya took the time to understand exactly what I wanted."</p>
+                                <h6 class="hanging-name">Rajesh I.</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thread Row 2 (staggered offset) -->
+                <div class="thread-row thread-row-offset">
+                    <div class="hanging-card-wrap" data-zig="mid">
+                        <span class="hanging-pin"></span>
+                        <div class="swing-unit">
+                            <div class="hanging-string"></div>
+                            <div class="hanging-card">
+                                <div class="stars">★★★★★</div>
+                                <p class="hanging-text">"Professional dental cleaning experience with clear explanations at every step. My teeth have never felt this fresh and healthy."</p>
+                                <h6 class="hanging-name">Sunita M.</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hanging-card-wrap" data-zig="short">
+                        <span class="hanging-pin"></span>
+                        <div class="swing-unit">
+                            <div class="hanging-string"></div>
+                            <div class="hanging-card">
+                                <div class="stars">★★★★★</div>
+                                <p class="hanging-text">"My daughter used to be scared of dentists, but Dr. Ramya's gentle approach with children changed that completely. Highly recommended."</p>
+                                <h6 class="hanging-name">Vikram K.</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hanging-card-wrap" data-zig="long">
+                        <span class="hanging-pin"></span>
+                        <div class="swing-unit">
+                            <div class="hanging-string"></div>
+                            <div class="hanging-card">
+                                <div class="stars">★★★★★</div>
+                                <p class="hanging-text">"I avoided root canal treatment for years out of fear. Dr. Ramya made the entire experience calm and completely pain-free."</p>
+                                <h6 class="hanging-name">Deepa L.</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hanging-card-wrap" data-zig="short">
+                        <span class="hanging-pin"></span>
+                        <div class="swing-unit">
+                            <div class="hanging-string"></div>
+                            <div class="hanging-card">
+                                <div class="stars">★★★★★</div>
+                                <p class="hanging-text">"The dental implant procedure was explained in detail before we began. Months later, it feels just like a natural tooth."</p>
+                                <h6 class="hanging-name">Karthik G.</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Satisfaction Section -->
+    
+
+    <!-- Why Patients Trust Us Section -->
+    <section class="why-choose-us py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Why Patients Trust Us</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4 class="why-card-title">Experienced Dentist</h4>
+                        <p class="why-card-text">Years of clinical expertise across a wide range of dental treatments and specialities.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-scale-balanced"></i>
+                        </div>
+                        <h4 class="why-card-title">Ethical Treatment</h4>
+                        <p class="why-card-text">Honest diagnosis and transparent treatment plans, free from unnecessary procedures.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h4 class="why-card-title">Modern Equipment</h4>
+                        <p class="why-card-text">Advanced dental technology for precise diagnosis and comfortable treatment.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h4 class="why-card-title">Sterile Environment</h4>
+                        <p class="why-card-text">Strict sterilization protocols maintained across every treatment room.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h4 class="why-card-title">Comfortable Care</h4>
+                        <p class="why-card-text">A calm, welcoming clinic experience designed to ease dental anxiety.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h4 class="why-card-title">Personalized Attention</h4>
+                        <p class="why-card-text">Treatment plans tailored to each patient's unique dental needs and goals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Review Style Section -->
+    <section class="google-reviews-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Reviews From Our Patients</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="google-review-card">
+                        <div class="google-review-header">
+                            <div class="google-review-avatar">HN</div>
+                            <div>
+                                <h6 class="google-review-name">Harish N.</h6>
+                                <span class="google-review-verified"><i class="fas fa-circle-check"></i> Verified Patient</span>
+                            </div>
+                            <i class="fab fa-google google-review-icon"></i>
+                        </div>
+                        <div class="stars mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="google-review-text">Very professional clinic with a genuinely caring approach. My crown fitting was quick, precise and completely painless.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="google-review-card">
+                        <div class="google-review-header">
+                            <div class="google-review-avatar">AT</div>
+                            <div>
+                                <h6 class="google-review-name">Anitha T.</h6>
+                                <span class="google-review-verified"><i class="fas fa-circle-check"></i> Verified Patient</span>
+                            </div>
+                            <i class="fab fa-google google-review-icon"></i>
+                        </div>
+                        <div class="stars mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="google-review-text">Clean, modern clinic with a friendly team. Dr. Ramya took the time to answer all my questions before starting treatment.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="google-review-card">
+                        <div class="google-review-header">
+                            <div class="google-review-avatar">SR</div>
+                            <div>
+                                <h6 class="google-review-name">Sathish R.</h6>
+                                <span class="google-review-verified"><i class="fas fa-circle-check"></i> Verified Patient</span>
+                            </div>
+                            <i class="fab fa-google google-review-icon"></i>
+                        </div>
+                        <div class="stars mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="google-review-text">Booked an appointment for gum treatment and the entire process was smooth, ethical and stress-free. Highly recommended clinic.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action Section -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="cta-content text-center" data-aos="zoom-up">
+                <h2>Ready To Transform Your Smile?</h2>
+                <p>Book your consultation today and experience comfortable, ethical and personalized dental care.</p>
+                <a href="Appointment.html" class="btn btn-primary">
+   Book Appointment
+</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Dr. Ramya's Dental Clinic</h5>
+                    <p class="small">Premium dental care with modern technology and compassionate approach.</p>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="Treatments.html">Treatments</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Treatments</h5>
+                    <ul class="footer-links">
+                        <li><a href="Treatments.html#treatments">Dental Implants</a></li>
+                        <li><a href="Treatments.html#treatments">Root Canal</a></li>
+                        <li><a href="Treatments.html#treatments">Smile Designing</a></li>
+                        <li><a href="Treatments.html#treatments">Orthodontics</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Hours</h5>
+                    <p class="small">
+                        Monday – Sunday<br>
+                        10:00 AM – 8:30 PM
+                    </p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="footer-bottom text-center">
+                <p class="small mb-0">&copy; 2026 Dr. Ramya&#39;s Multispeciality Dental Clinic. All rights reserved.</p>
+                <p class="small mb-0 mt-2">Designed by <a href="#" class="footer-credit-link">Web2Hub Technologies</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Appointment Button -->
+    <a href="Appointment.html" class="floating-appointment-btn">
+    <i class="fas fa-calendar-check"></i>
+    <span>Book Now</span>
+
+    <!-- Appointment Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Book an Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Treatment</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a treatment...</option>
+                                <option value="general">General Dentistry</option>
+                                <option value="root-canal">Root Canal Treatment</option>
+                                <option value="implants">Dental Implants</option>
+                                <option value="whitening">Teeth Whitening</option>
+                                <option value="smile-design">Smile Designing</option>
+                                <option value="crowns">Dental Crowns &amp; Bridges</option>
+                                <option value="extraction">Tooth Extraction</option>
+                                <option value="pediatric">Pediatric Dentistry</option>
+                                <option value="gum-care">Gum Care</option>
+                                <option value="cleaning">Dental Cleaning &amp; Scaling</option>
+                                <option value="dentures">Dentures</option>
+                                <option value="cosmetic">Cosmetic Dentistry</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" rows="3" placeholder="Tell us about your dental needs..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Swiper Slider JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="assets/js/Testimonials.js"></script>
+</body>
+</html>

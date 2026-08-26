@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Dr. Ramya's Multispeciality Dental Clinic</title>
+    <meta name="description" content="Book your dental appointment with Dr. Ramya's Multispeciality Dental Clinic in Sundarapuram, Coimbatore. Quick, simple and ethical dental care.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/Appointment.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="clinic-logo">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <span class="ms-2 brand-text">Dr. Ramya's <span class="brand-highlight">Dentistry</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Treatments.html">Treatments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Testimonials.html">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact.html">Contact</a>
+                    </li>
+                </ul>
+                <a href="Appointment.html" class="btn btn-appointment ms-3 active">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="hero-section page-hero">
+        <div class="page-hero-pattern"></div>
+        <div class="floating-icons">
+            <div class="floating-icon" style="top: 20%; left: 8%; animation-delay: 0s;">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="floating-icon" style="top: 30%; right: 10%; animation-delay: 1s;">
+                <i class="fas fa-tooth"></i>
+            </div>
+            <div class="floating-icon" style="bottom: 15%; left: 14%; animation-delay: 2s;">
+                <i class="fas fa-clock"></i>
+            </div>
+        </div>
+        <div class="container">
+            <div class="page-hero-content text-center" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-hero-title">Book Your Appointment</h1>
+                <p class="page-hero-subtitle">Schedule your dental consultation with Dr. Ramya's Multispeciality Dental Clinic in a few simple steps.</p>
+                <nav aria-label="breadcrumb" class="breadcrumb-custom">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Appointment</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Form Section -->
+    <section id="appointmentFormSection" class="appointment-form-section py-5">
+        <div class="floating-shape shape-one"></div>
+        <div class="floating-shape shape-two"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9" data-aos="zoom-up" data-aos-duration="1000">
+                    <div class="glass-form-card">
+                        <div class="section-heading text-center mb-4">
+                            <h2>Schedule Your Visit</h2>
+                            <div class="heading-line mx-auto"></div>
+                            <p class="section-description mt-3">Fill in your details below and our team will confirm your appointment shortly.</p>
+                        </div>
+
+                             <form id="bookingForm" class="glass-contact-form" action="book.php" method="POST">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="fullName">Full Name</label>
+                                    <div class="input-icon-group">
+                                        <i class="fas fa-user"></i>
+                                         <input type="text" class="form-control" id="fullName" name="full_name" placeholder="Enter your full name" required minlength="2">
+                                    </div>
+                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label" for="patientAge">Age</label>
+                                    <div class="input-icon-group">
+                                        <i class="fas fa-calendar-day"></i>
+                                        <input type="number" class="form-control" id="patientAge" name="age" placeholder="Age" required min="1" max="120">
+                                    </div>
+                                    <div class="invalid-feedback">Please enter a valid age.</div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label" for="patientGender">Gender</label>
+                                    <div class="input-icon-group">
+                                        <i class="fas fa-venus-mars"></i>
+                                        <select class="form-control form-select-icon" id="patientGender" name="gender" required>
+                                            <option value="">Select</option>
+                                            <option value="female">Female</option>
+                                            <option value="male">Male</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="invalid-feedback">Please select your gender.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="mobileNumber">Mobile Number</label>
+                                    <div class="input-icon-group">
+                                        <i class="fas fa-phone"></i>
+                                          <input type="tel" class="form-control" id="mobileNumber" name="phone" placeholder="Enter your mobile number" required pattern="[0-9+\-\s]{10,15}">
+                                    </div>
+                                    <div class="invalid-feedback">Please enter a valid mobile number.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="emailAddress">Email Address</label>
+                                    <div class="input-icon-group">
+                                        <i class="fas fa-envelope"></i>
+                                           <input type="email" class="form-control" id="emailAddress" name="email" placeholder="Enter your email" required>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="preferredDate">Preferred Date</label>
+                                    <div class="input-icon-group">
+                                        <i class="fas fa-calendar-alt"></i>
+                                         <input type="date" class="form-control" id="preferredDate" name="appointment_date" required>
+                                    </div>
+                                    <div class="invalid-feedback">Please select a preferred date.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="preferredTime">Preferred Time</label>
+                                    <div class="input-icon-group">
+                                        <i class="fas fa-clock"></i>
+                                         <input type="time" class="form-control" id="preferredTime" name="appointment_time" required>
+                                    </div>
+                                    <div class="invalid-feedback">Please select a preferred time.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label" for="treatmentRequired">Treatment Required</label>
+                                    <div class="input-icon-group">
+                                        <i class="fas fa-tooth"></i>
+                                          <select class="form-control form-select-icon" id="treatmentRequired" name="treatment" required>
+                                            <option value="">Choose a treatment...</option>
+                                            <option value="general">General Dentistry</option>
+                                            <option value="root-canal">Root Canal Treatment</option>
+                                            <option value="implants">Dental Implants</option>
+                                            <option value="whitening">Teeth Whitening</option>
+                                            <option value="smile-design">Smile Designing</option>
+                                            <option value="crowns">Dental Crowns &amp; Bridges</option>
+                                            <option value="extraction">Tooth Extraction</option>
+                                            <option value="pediatric">Pediatric Dentistry</option>
+                                            <option value="gum-care">Gum Care</option>
+                                            <option value="cleaning">Dental Cleaning &amp; Scaling</option>
+                                            <option value="dentures">Dentures</option>
+                                            <option value="cosmetic">Cosmetic Dentistry</option>
+                                        </select>
+                                    </div>
+                                    <div class="invalid-feedback">Please select a treatment.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label" for="patientMessage">Message</label>
+                                    <div class="input-icon-group input-icon-group-textarea">
+                                        <i class="fas fa-comment-dots"></i>
+                                        <textarea class="form-control" id="patientMessage" name="message" rows="4" placeholder="Tell us about your dental needs (optional)"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-flex flex-wrap justify-content-center gap-3 mt-2">
+                                    <button type="submit" class="btn btn-primary btn-lg send-message-btn">
+                                        <i class="fas fa-calendar-check"></i> Book Appointment
+                                    </button>
+                                    <button type="reset" class="btn btn-outline-clear btn-lg" id="clearFormBtn">
+                                        <i class="fas fa-rotate-left"></i> Clear Form
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Book With Us Section -->
+    <section class="why-choose-us py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Why Book With Us</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h4 class="why-card-title">Easy Appointment</h4>
+                        <p class="why-card-text">A simple, quick booking process designed to save you time and effort.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4 class="why-card-title">Experienced Dentist</h4>
+                        <p class="why-card-text">Years of clinical expertise across a wide range of dental treatments.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h4 class="why-card-title">Modern Equipment</h4>
+                        <p class="why-card-text">Advanced dental technology for precise, comfortable and effective care.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h4 class="why-card-title">Comfortable Care</h4>
+                        <p class="why-card-text">A calm, welcoming clinic experience designed to ease dental anxiety.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinic Information Section -->
+    <section class="contact-info-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Clinic Information</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <h5 class="info-card-title">Clinic Name</h5>
+                        <p class="info-card-text">Dr. Ramya's Multispeciality Dental Clinic</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h5 class="info-card-title">Doctor</h5>
+                        <p class="info-card-text">Dr. Ramya Manogaran, MDS</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5 class="info-card-title">Address</h5>
+                        <p class="info-card-text">
+                            302, Pollachi Main Road,<br>
+                            Opposite FIMS Hospital,<br>
+                            Near HDFC Bank,<br>
+                            Sundarapuram, Coimbatore – 641024
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h5 class="info-card-title">Working Hours</h5>
+                        <p class="info-card-text">
+                            Monday – Sunday<br>
+                            10:00 AM – 8:30 PM
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Process Section -->
+    <section class="process-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Appointment Process</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="process-timeline">
+                <div class="process-step" data-aos="fade-up" data-aos-delay="0">
+                    <div class="process-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="process-number">1</div>
+                    <h5 class="process-title">Book Appointment</h5>
+                </div>
+
+                <div class="process-connector"></div>
+
+                <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-icon">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+                    <div class="process-number">2</div>
+                    <h5 class="process-title">Confirmation</h5>
+                </div>
+
+                <div class="process-connector"></div>
+
+                <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-icon">
+                        <i class="fas fa-house-medical"></i>
+                    </div>
+                    <div class="process-number">3</div>
+                    <h5 class="process-title">Clinic Visit</h5>
+                </div>
+
+                <div class="process-connector"></div>
+
+                <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="process-number">4</div>
+                    <h5 class="process-title">Consultation</h5>
+                </div>
+
+                <div class="process-connector"></div>
+
+                <div class="process-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="process-number">5</div>
+                    <h5 class="process-title">Treatment</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9" data-aos="fade-up">
+                    <div class="accordion faq-accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                                    Can I reschedule my appointment?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, appointments can be rescheduled based on availability. Simply reach out to us ahead of your visit and we will help arrange a new time that suits you.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                                    What should I bring for my first visit?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Please bring a valid ID and any previous dental records or X-rays you may have. This helps us understand your dental history before your consultation.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                                    How long does a consultation take?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    A typical consultation takes about 20 to 30 minutes, depending on your dental concerns and the examination required.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeadingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
+                                    Do I need prior dental records?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Prior dental records are not mandatory but are helpful if available, as they allow us to provide more informed and personalized treatment recommendations.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Dr. Ramya's Dental Clinic</h5>
+                    <p class="small">Premium dental care with modern technology and compassionate approach.</p>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="Treatments.html">Treatments</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Treatments</h5>
+                    <ul class="footer-links">
+                        <li><a href="Treatments.html#treatments">Dental Implants</a></li>
+                        <li><a href="Treatments.html#treatments">Root Canal</a></li>
+                        <li><a href="Treatments.html#treatments">Smile Designing</a></li>
+                        <li><a href="Treatments.html#treatments">Orthodontics</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Hours</h5>
+                    <p class="small">
+                        Monday – Sunday<br>
+                        10:00 AM – 8:30 PM
+                    </p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="footer-bottom text-center">
+                <p class="small mb-0">&copy; 2026 Dr. Ramya&#39;s Multispeciality Dental Clinic. All rights reserved.</p>
+                <p class="small mb-0 mt-2">Designed by <a href="#" class="footer-credit-link">Web2Hub Technologies</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Appointment Button -->
+    <a href="#appointmentFormSection" class="floating-appointment-btn">
+        <i class="fas fa-calendar-check"></i>
+        <span>Book Now</span>
+    </a>
+
+    <!-- Success Popup -->
+    <div class="success-popup-overlay" id="successPopupOverlay">
+        <div class="success-popup-card">
+            <button type="button" class="success-popup-close" id="successPopupClose" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="success-popup-icon">
+                <i class="fas fa-circle-check"></i>
+            </div>
+            <h4 class="success-popup-title">Appointment Requested</h4>
+            <p class="success-popup-text">Your appointment request has been submitted successfully.</p>
+            <button type="button" class="btn btn-primary success-popup-btn" id="successPopupOkBtn">Okay, Got It</button>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="assets/js/Appointment.js"></script>
+
+    <!-- Booking Feedback Handler (reads ?success / ?error set by book.php) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+
+            if (params.get('success') === '1') {
+                if (typeof openSuccessPopup === 'function') {
+                    openSuccessPopup();
+                }
+                const form = document.getElementById('bookingForm');
+                if (form) form.reset();
+            }
+
+            if (params.has('error')) {
+                alert(decodeURIComponent(params.get('error')));
+            }
+
+            if (params.has('success') || params.has('error')) {
+                const cleanUrl = window.location.pathname + '#appointmentFormSection';
+                window.history.replaceState({}, document.title, cleanUrl);
+            }
+        });
+    </script>
+</body>
+</html>

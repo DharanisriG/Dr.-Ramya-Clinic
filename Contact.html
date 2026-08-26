@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Dr. Ramya's Multispeciality Dental Clinic</title>
+    <meta name="description" content="Contact Dr. Ramya's Multispeciality Dental Clinic in Sundarapuram, Coimbatore. Book an appointment or reach out with your dental queries.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/Contact.css">
+
+    <!-- ============================================================
+         PREMIUM CONTACT PAGE REDESIGN
+         Navbar, footer, brand colors, links and existing functionality
+         are untouched — only this page's presentation is redesigned.
+         ============================================================ -->
+    <style>
+        :root{
+            --jc-primary:#0A6EBD;
+            --jc-secondary:#00BFA6;
+            --jc-accent:#4FC3F7;
+            --jc-ink:#0b2540;
+            --jc-muted:#5b7488;
+            --jc-bg:#F7FBFF;
+        }
+
+        .page-hero, .contact-info-section, .contact-form-section,
+        .map-section, .why-choose-us, .emergency-section, .jc-destination{
+            position:relative; overflow:hidden;
+        }
+
+        /* ---------- Reusable ambient background decoration ---------- */
+        .jc-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+        .jc-blob{ position:absolute; border-radius:50%; filter:blur(65px); opacity:.28; }
+        .jc-blob.p1{ background:linear-gradient(135deg, var(--jc-secondary), var(--jc-accent)); }
+        .jc-blob.p2{ background:linear-gradient(135deg, var(--jc-primary), var(--jc-accent)); }
+        .jc-dot{ position:absolute; border-radius:50%; opacity:.55; }
+        @keyframes jcFloatA{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(16px,-22px); } }
+        @keyframes jcFloatB{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-14px,20px); } }
+        .jc-icon-float{
+            position:absolute; color:rgba(10,110,189,.14); font-size:2.2rem;
+            animation:jcFloatA 8s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce){
+            .jc-dot, .jc-icon-float, .jc-pin, .jc-pin-ring{ animation:none !important; }
+            .jc-pin{ transition:none !important; }
+        }
+
+        .jc-wave{ position:absolute; left:0; right:0; width:100%; height:70px; z-index:1; line-height:0; }
+        .jc-wave.top{ top:-1px; transform:scaleY(-1); }
+        .jc-wave.bottom{ bottom:-1px; }
+
+        /* ---------- Kicker ---------- */
+        .jc-kicker{
+            display:inline-flex; align-items:center; gap:.5rem;
+            font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--jc-secondary); margin-bottom:.6rem;
+        }
+        .jc-kicker::before{ content:""; width:24px; height:2px; background:var(--jc-secondary); }
+
+        /* ---------- Fixed scrim behind navbar for guaranteed contrast ---------- */
+        .jc-nav-scrim{
+            position:fixed; top:0; left:0; right:0; height:110px; z-index:1020;
+            background:linear-gradient(180deg, rgba(4,16,32,.55) 0%, rgba(4,16,32,.0) 100%);
+            pointer-events:none;
+        }
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .page-hero.hero-section{
+            min-height:64vh; display:flex; align-items:center;
+            padding-top:110px;
+            background:
+                linear-gradient(180deg, rgba(4,16,32,.72) 0%, rgba(6,28,52,.55) 32%, rgba(10,110,189,.42) 62%, rgba(0,191,166,.28) 100%),
+                url('https://images.pexels.com/photos/305568/pexels-photo-305568.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+        }
+        .page-hero-pattern{ display:none; }
+        .jc-hero-glass{
+            display:inline-block; max-width:720px; margin:0 auto;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+            border:1px solid rgba(255,255,255,.28);
+            border-radius:28px;
+            padding:2.6rem 2.4rem;
+            box-shadow:0 30px 60px rgba(4,16,32,.35);
+        }
+        .page-hero-title{
+            font-family:'Poppins',sans-serif; font-weight:800; color:#ffffff;
+            font-size:clamp(2.1rem, 4.5vw, 3.1rem);
+            text-shadow:0 4px 18px rgba(0,0,0,.35);
+        }
+        .page-hero-subtitle{ color:rgba(255,255,255,.9); max-width:560px; margin:0 auto 1.2rem; font-size:1.05rem; }
+        .breadcrumb-custom a{ color:rgba(255,255,255,.8); }
+        .breadcrumb-custom span{ color:#fff; }
+        .breadcrumb-custom a:hover{ color:var(--jc-accent); }
+        .jc-kicker.jc-kicker-light{ color:var(--jc-accent); }
+        .jc-kicker.jc-kicker-light::before{ background:var(--jc-accent); }
+        .floating-icons .floating-icon{
+            background:rgba(255,255,255,.14); backdrop-filter:blur(8px);
+            box-shadow:0 10px 26px rgba(4,16,32,.25); color:#fff;
+        }
+
+        /* ---------- Premium scroll cue: mouse indicator ---------- */
+        .jc-scroll-cue{
+            margin-top:1.8rem; display:flex; flex-direction:column; align-items:center; gap:.55rem;
+            color:rgba(255,255,255,.9); font-size:.74rem; font-weight:600; letter-spacing:.14em;
+            text-transform:uppercase; opacity:.9;
+        }
+        .jc-mouse{
+            width:26px; height:42px; border-radius:14px;
+            border:2px solid rgba(255,255,255,.65);
+            position:relative;
+        }
+        .jc-mouse::before{
+            content:""; position:absolute; top:7px; left:50%; width:4px; height:8px;
+            background:var(--jc-accent); border-radius:2px; transform:translateX(-50%);
+            box-shadow:0 0 8px rgba(79,195,247,.8);
+            animation:jcMouseScroll 1.8s ease-in-out infinite;
+        }
+        @keyframes jcMouseScroll{
+            0%{ opacity:1; top:7px; }
+            60%{ opacity:0; top:22px; }
+            61%{ opacity:0; top:7px; }
+            100%{ opacity:1; top:7px; }
+        }
+        @media (prefers-reduced-motion: reduce){
+            .jc-mouse::before{ animation:none; }
+        }
+
+        /* ============================================================
+           JOURNEY CONTAINER + PIN
+           ============================================================ */
+        .jc-journey{ position:relative; z-index:1; }
+        .jc-path-layer{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; overflow:visible; }
+        .jc-path-layer path{
+            fill:none; stroke:url(#jcPathGrad); stroke-width:2.5;
+            stroke-dasharray:7 9; stroke-linecap:round;
+            animation:jcDash 5s linear infinite;
+            opacity:.6;
+        }
+        @keyframes jcDash{ to{ stroke-dashoffset:-160; } }
+
+        .jc-pin{
+            position:absolute; z-index:5; width:40px; height:40px;
+            transform:translate(-50%,-100%);
+            transition:opacity .4s ease, left .12s linear, top .12s linear;
+            filter:drop-shadow(0 8px 14px rgba(10,110,189,.4));
+            will-change:left, top;
+        }
+        .jc-pin-core{
+            position:relative; width:40px; height:40px; border-radius:50% 50% 50% 0;
+            background:linear-gradient(135deg, var(--jc-primary), var(--jc-secondary));
+            transform:rotate(45deg);
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 0 20px rgba(0,191,166,.6);
+        }
+        .jc-pin-core i{ transform:rotate(-45deg); color:#fff; font-size:1.05rem; }
+        .jc-pin-ring{
+            position:absolute; left:50%; top:50%; width:16px; height:16px;
+            border:2px solid rgba(0,191,166,.55); border-radius:50%;
+            transform:translate(-50%,-50%); animation:jcPing 2s ease-out infinite;
+        }
+        @keyframes jcPing{
+            0%{ width:16px; height:16px; opacity:.9; }
+            100%{ width:70px; height:70px; opacity:0; }
+        }
+
+        /* ---------- Checkpoint highlight state ---------- */
+        .jc-checkpoint{ position:relative; transition:transform .5s ease; }
+        .jc-checkpoint.jc-active{ transform:translateY(-4px); }
+        .jc-checkpoint.jc-active .info-card,
+        .jc-checkpoint.jc-active .jc-map-card,
+        .jc-checkpoint.jc-active .jc-dest-card{
+            box-shadow:0 0 0 3px rgba(0,191,166,.35), 0 25px 50px rgba(10,110,189,.25) !important;
+        }
+        .jc-ripple{
+            position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+            box-shadow:0 0 0 0 rgba(0,191,166,.5);
+        }
+        .jc-checkpoint.jc-pulse .jc-ripple{ animation:jcRipple 1s ease-out; }
+        @keyframes jcRipple{
+            0%{ box-shadow:0 0 0 0 rgba(0,191,166,.5); }
+            100%{ box-shadow:0 0 0 34px rgba(0,191,166,0); }
+        }
+
+        /* ============================================================
+           INFO CARDS
+           ============================================================ */
+        .info-card{
+            position:relative;
+            background:rgba(255,255,255,0.65);
+            backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+            border-radius:22px;
+            padding:2.2rem 1.6rem;
+            text-align:center;
+            height:100%;
+            box-shadow:0 18px 40px rgba(10,110,189,.12);
+            border:1px solid rgba(255,255,255,.6);
+            transition:transform .4s ease, box-shadow .4s ease;
+        }
+        .info-card::before{
+            content:""; position:absolute; inset:0; border-radius:22px; padding:1.5px;
+            background:linear-gradient(135deg, var(--jc-primary), var(--jc-secondary), var(--jc-accent));
+            -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite:xor; mask-composite:exclude;
+            opacity:.55; pointer-events:none;
+        }
+        .info-card:hover{ transform:translateY(-10px); box-shadow:0 28px 55px rgba(10,110,189,.22); }
+        .info-card-icon{
+            width:64px; height:64px; margin:0 auto 1.1rem; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--jc-primary), var(--jc-secondary));
+            color:#fff; font-size:1.5rem;
+            box-shadow:0 10px 22px rgba(0,191,166,.35);
+        }
+        .info-card-title{ font-family:'Poppins',sans-serif; font-weight:700; color:var(--jc-ink); margin-bottom:.5rem; }
+        .info-card-text{ color:var(--jc-muted); font-size:.92rem; line-height:1.6; margin:0; }
+
+        /* ============================================================
+           MAP SECTION
+           ============================================================ */
+        .jc-map-card{
+            position:relative;
+            background:rgba(255,255,255,0.65);
+            backdrop-filter:blur(14px);
+            border-radius:26px;
+            padding:1.4rem;
+            box-shadow:0 25px 55px rgba(10,110,189,.15);
+            border:1px solid rgba(255,255,255,.6);
+        }
+        .map-frame-wrap{ border-radius:18px; overflow:hidden; }
+        .jc-map-actions{
+            display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+            gap:1rem; padding:0 .4rem 1.2rem;
+        }
+        .jc-map-actions p{ margin:0; color:var(--jc-muted); font-size:.92rem; }
+        .jc-directions-btn{
+            position:relative; overflow:hidden;
+            display:inline-flex; align-items:center; gap:.55rem;
+            background:linear-gradient(135deg, var(--jc-primary), var(--jc-secondary));
+            color:#fff; padding:.75rem 1.5rem; border-radius:50px; font-weight:600;
+            text-decoration:none; box-shadow:0 12px 26px rgba(10,110,189,.3);
+            transition:transform .3s ease, box-shadow .3s ease;
+        }
+        .jc-directions-btn:hover{ transform:translateY(-3px); box-shadow:0 18px 34px rgba(0,191,166,.4); color:#fff; }
+
+        .jc-click-ripple{
+            position:absolute; border-radius:50%; background:rgba(255,255,255,.55);
+            transform:scale(0); pointer-events:none;
+            animation:jcClickRipple .6s ease-out forwards;
+        }
+        @keyframes jcClickRipple{
+            to{ transform:scale(1); opacity:0; }
+        }
+
+        /* ============================================================
+           ADDRESS DESTINATION SECTION
+           ============================================================ */
+        .jc-destination{ padding-bottom:5rem; }
+        .jc-dest-card{
+            position:relative; max-width:640px; margin:0 auto; text-align:center;
+            background:rgba(255,255,255,0.7);
+            backdrop-filter:blur(16px);
+            border-radius:28px;
+            padding:3rem 2rem;
+            box-shadow:0 30px 60px rgba(10,110,189,.16);
+            border:1px solid rgba(255,255,255,.7);
+        }
+        .jc-dest-card::before{
+            content:""; position:absolute; inset:0; border-radius:28px; padding:2px;
+            background:linear-gradient(135deg, var(--jc-primary), var(--jc-secondary), var(--jc-accent), var(--jc-primary));
+            background-size:280% 280%;
+            -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite:xor; mask-composite:exclude;
+        }
+        .jc-dest-card.jc-reached::before{ animation:jcBorderShift 3s ease infinite; }
+        @keyframes jcBorderShift{
+            0%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } 100%{ background-position:0% 50%; }
+        }
+        .jc-dest-card.jc-reached{ animation:jcDestPulse 2.4s ease-in-out infinite; }
+        @keyframes jcDestPulse{
+            0%,100%{ box-shadow:0 30px 60px rgba(10,110,189,.16), 0 0 0 0 rgba(0,191,166,.25); }
+            50%{ box-shadow:0 34px 70px rgba(10,110,189,.22), 0 0 0 16px rgba(0,191,166,0); }
+        }
+        .jc-dest-icon{
+            width:76px; height:76px; margin:0 auto 1.2rem; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, var(--jc-primary), var(--jc-secondary));
+            color:#fff; font-size:1.9rem;
+            box-shadow:0 14px 30px rgba(0,191,166,.4);
+        }
+        .jc-dest-card h3{ font-family:'Poppins',sans-serif; font-weight:700; color:var(--jc-ink); margin-bottom:.7rem; }
+        .jc-dest-card address{ color:var(--jc-muted); font-style:normal; line-height:1.7; margin-bottom:1.2rem; }
+        .jc-reached-msg{
+            display:inline-flex; align-items:center; gap:.5rem;
+            background:rgba(0,191,166,.12); color:var(--jc-secondary);
+            font-weight:600; font-size:.9rem; padding:.6rem 1.2rem; border-radius:50px;
+            opacity:0; transform:translateY(8px) scale(.95);
+            transition:opacity .6s ease, transform .6s ease;
+        }
+        .jc-dest-card.jc-reached .jc-reached-msg{ opacity:1; transform:translateY(0) scale(1); }
+
+        /* ============================================================
+           CONTACT FORM — floating labels + icons
+           ============================================================ */
+        .glass-form-card{
+            position:relative; z-index:1;
+            background:rgba(255,255,255,0.68);
+            backdrop-filter:blur(16px);
+            border-radius:28px;
+            padding:2.6rem 2.2rem;
+            box-shadow:0 30px 60px rgba(10,110,189,.16);
+            border:1px solid rgba(255,255,255,.7);
+        }
+        .fl-group{ position:relative; }
+        .fl-group .input-icon-group{ position:relative; }
+        .fl-group i{
+            position:absolute; left:1rem; top:50%; transform:translateY(-50%);
+            color:var(--jc-primary); opacity:.6; transition:opacity .25s ease, color .25s ease;
+            z-index:2; pointer-events:none;
+        }
+        .fl-group textarea ~ i{ top:1.3rem; transform:none; }
+        .fl-group .form-control{
+            width:100%; padding:1.35rem 1rem .55rem 2.7rem;
+            border-radius:14px; border:1.5px solid rgba(10,110,189,.18);
+            background:rgba(255,255,255,.85);
+            font-size:.95rem; color:var(--jc-ink);
+            transition:border-color .25s ease, box-shadow .25s ease;
+        }
+        .fl-group .form-control:focus{
+            border-color:var(--jc-secondary);
+            box-shadow:0 0 0 4px rgba(0,191,166,.15);
+            outline:none;
+        }
+        .fl-group .form-control:focus ~ i{ opacity:1; color:var(--jc-secondary); }
+        .fl-group label{
+            position:absolute; left:2.7rem; top:1rem;
+            color:var(--jc-muted); font-size:.92rem; pointer-events:none;
+            transition:all .25s ease; background:transparent;
+        }
+        .fl-group .form-control:focus ~ label,
+        .fl-group .form-control:not(:placeholder-shown) ~ label{
+            top:.35rem; left:2.7rem; font-size:.68rem; font-weight:600; color:var(--jc-secondary);
+        }
+        .fl-group textarea.form-control{ padding-top:1.6rem; }
+        .fl-group textarea.form-control:focus ~ label,
+        .fl-group textarea.form-control:not(:placeholder-shown) ~ label{ top:.4rem; }
+
+        .send-message-btn{
+            position:relative; overflow:hidden;
+            background:linear-gradient(135deg, var(--jc-primary), var(--jc-secondary)) !important;
+            border:none !important; border-radius:50px !important;
+            padding:.85rem 2.4rem !important; font-weight:600 !important;
+            box-shadow:0 14px 30px rgba(10,110,189,.3) !important;
+            transition:transform .3s ease, box-shadow .3s ease !important;
+        }
+        .send-message-btn:hover{ transform:translateY(-3px); box-shadow:0 20px 38px rgba(0,191,166,.4) !important; }
+        .send-message-btn.jc-sent{ background:linear-gradient(135deg, var(--jc-secondary), var(--jc-accent)) !important; }
+
+        /* ============================================================
+           WHY VISIT US / EMERGENCY — light glass consistency
+           ============================================================ */
+        .why-choose-us .why-card{
+            background:rgba(255,255,255,0.65); backdrop-filter:blur(12px);
+            border-radius:20px; border:1px solid rgba(255,255,255,.6);
+            box-shadow:0 16px 34px rgba(10,110,189,.1);
+            transition:transform .35s ease, box-shadow .35s ease;
+        }
+        .why-choose-us .why-card:hover{ transform:translateY(-8px); box-shadow:0 26px 48px rgba(10,110,189,.2); }
+        .why-choose-us .why-card-icon{
+            background:linear-gradient(135deg, var(--jc-primary), var(--jc-secondary)); color:#fff;
+        }
+
+        .emergency-card{
+            position:relative; z-index:1; max-width:720px; margin:0 auto; text-align:center;
+            background:linear-gradient(135deg, rgba(10,110,189,.94), rgba(0,191,166,.9));
+            border-radius:28px; padding:3rem 2rem; color:#fff;
+            box-shadow:0 30px 60px rgba(10,110,189,.3);
+        }
+        .emergency-icon{
+            width:70px; height:70px; margin:0 auto 1rem; border-radius:50%;
+            background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center;
+            font-size:1.7rem;
+        }
+        .emergency-title{ font-family:'Poppins',sans-serif; font-weight:700; margin-bottom:.6rem; }
+        .emergency-text{ opacity:.92; margin-bottom:1.3rem; }
+        .emergency-card .btn-primary{
+            position:relative; overflow:hidden;
+            background:#fff !important; color:var(--jc-primary) !important; border:2px solid #fff !important;
+            border-radius:50px !important; font-weight:600 !important;
+        }
+        .emergency-card .btn-primary:hover{ background:transparent !important; color:#fff !important; }
+
+        @media (max-width:767px){
+            .jc-pin{ width:32px; height:32px; }
+            .jc-pin-core{ width:32px; height:32px; }
+            .glass-form-card{ padding:1.8rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Fixed scrim behind the navbar so nav links stay legible over any hero background -->
+    <div class="jc-nav-scrim" aria-hidden="true"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="clinic-logo">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <span class="ms-2 brand-text">Dr. Ramya's <span class="brand-highlight">Dentistry</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Treatments.html">Treatments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Testimonials.html">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Contact.html">Contact</a>
+                    </li>
+                </ul>
+                <a href="Appointment.html" class="btn btn-primary mt-3">
+                      Book an Appointment
+                    </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="hero-section page-hero">
+        <div class="jc-bg" aria-hidden="true">
+            <div class="jc-blob p1" style="width:300px;height:300px;top:-100px;left:-80px;"></div>
+            <div class="jc-blob p2" style="width:240px;height:240px;bottom:-90px;right:-60px;"></div>
+            <i class="fas fa-tooth jc-icon-float" style="top:20%; left:10%;"></i>
+            <i class="fas fa-location-dot jc-icon-float" style="top:30%; right:12%; animation-delay:1s;"></i>
+            <i class="fas fa-comment-medical jc-icon-float" style="bottom:18%; left:16%; animation-delay:2s;"></i>
+        </div>
+        <div class="container position-relative">
+            <div class="page-hero-content text-center" data-aos="fade-up" data-aos-duration="1000">
+                <div class="jc-hero-glass">
+                    <span class="jc-kicker jc-kicker-light d-inline-flex mx-auto">We'd Love To Hear From You</span>
+                    <h1 class="page-hero-title">Contact Us</h1>
+                    <p class="page-hero-subtitle">We are here to help you achieve a healthy and confident smile. Reach out to us for appointments or any dental queries.</p>
+                    <nav aria-label="breadcrumb" class="breadcrumb-custom">
+                        <a href="index.html">Home</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Contact</span>
+                    </nav>
+                </div>
+                <div class="jc-scroll-cue">
+                    <div class="jc-mouse" aria-hidden="true"></div>
+                    Scroll to begin the journey
+                </div>
+            </div>
+        </div>
+        <svg class="jc-wave bottom" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#F7FBFF" d="M0,40 C240,90 480,0 720,20 C960,40 1200,90 1440,30 L1440,100 L0,100 Z"></path>
+        </svg>
+    </section>
+
+    <!-- ============================================================
+         JOURNEY CONTAINER — animated location pin travels through
+         Clinic Name → Doctor → Working Hours → Map → Address
+         ============================================================ -->
+    <div class="jc-journey" id="jcJourney">
+
+        <svg class="jc-path-layer" id="jcPathLayer" aria-hidden="true">
+            <defs>
+                <linearGradient id="jcPathGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0A6EBD"></stop>
+                    <stop offset="50%" stop-color="#00BFA6"></stop>
+                    <stop offset="100%" stop-color="#4FC3F7"></stop>
+                </linearGradient>
+            </defs>
+        </svg>
+        <div class="jc-pin" id="jcPin" aria-hidden="true">
+            <span class="jc-pin-ring"></span>
+            <div class="jc-pin-core"><i class="fas fa-location-dot"></i></div>
+        </div>
+
+        <!-- Contact Information Section -->
+        <section class="contact-info-section py-5">
+            <div class="jc-bg" aria-hidden="true">
+                <div class="jc-blob p1" style="width:220px;height:220px;top:0;right:-70px;"></div>
+            </div>
+            <div class="container position-relative">
+                <div class="section-heading text-center mb-5" data-aos="fade-up">
+                    <span class="jc-kicker d-inline-flex mx-auto">Step 1 – 3</span>
+                    <h2>Get In Touch</h2>
+                    <div class="heading-line mx-auto"></div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4 jc-checkpoint" data-jc-checkpoint="clinic" data-aos="fade-up" data-aos-delay="0">
+                        <div class="info-card">
+                            <span class="jc-ripple" aria-hidden="true"></span>
+                            <div class="info-card-icon">
+                                <i class="fas fa-tooth"></i>
+                            </div>
+                            <h5 class="info-card-title">Clinic Name</h5>
+                            <p class="info-card-text">Dr. Ramya's Multispeciality Dental Clinic</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 jc-checkpoint" data-jc-checkpoint="doctor" data-aos="fade-up" data-aos-delay="100">
+                        <div class="info-card">
+                            <span class="jc-ripple" aria-hidden="true"></span>
+                            <div class="info-card-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h5 class="info-card-title">Doctor</h5>
+                            <p class="info-card-text">Dr. Ramya Manogaran, MDS</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 jc-checkpoint" data-jc-checkpoint="hours" data-aos="fade-up" data-aos-delay="200">
+                        <div class="info-card">
+                            <span class="jc-ripple" aria-hidden="true"></span>
+                            <div class="info-card-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h5 class="info-card-title">Working Hours</h5>
+                            <p class="info-card-text">
+                                Monday – Sunday<br>
+                                10:00 AM – 8:30 PM
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Map Section -->
+        <section class="map-section py-5 jc-checkpoint" data-jc-checkpoint="map">
+            <div class="container position-relative">
+                <div class="section-heading text-center mb-4" data-aos="fade-up">
+                    <span class="jc-kicker d-inline-flex mx-auto">Step 4</span>
+                    <h2>Find Our Clinic</h2>
+                    <div class="heading-line mx-auto"></div>
+                </div>
+
+                <div class="jc-map-card" data-aos="zoom-up">
+                    <span class="jc-ripple" aria-hidden="true"></span>
+                    <div class="jc-map-actions">
+                        <p><i class="fas fa-circle-info me-2"></i>Sundarapuram, Coimbatore – easy to reach, with parking nearby.</p>
+                        <a class="jc-directions-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=302%2C+Pollachi+Main+Road%2C+Sundarapuram%2C+Coimbatore+641024">
+                            <i class="fas fa-diamond-turn-right"></i> Get Directions
+                        </a>
+                    </div>
+                    <div class="map-frame-wrap">
+                        <iframe
+                            src="https://www.google.com/maps?q=Sundarapuram,Coimbatore&output=embed"
+                            width="100%"
+                            height="420"
+                            style="border:0; display:block;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Dr. Ramya's Multispeciality Dental Clinic Location - Sundarapuram, Coimbatore">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Address Destination Section -->
+        <section class="jc-destination py-5 jc-checkpoint" data-jc-checkpoint="address">
+            <div class="container position-relative">
+                <div class="section-heading text-center mb-4" data-aos="fade-up">
+                    <span class="jc-kicker d-inline-flex mx-auto">Step 5 – Destination</span>
+                    <h2>Clinic Address</h2>
+                    <div class="heading-line mx-auto"></div>
+                </div>
+
+                <div class="jc-dest-card" id="jcDestCard" data-aos="zoom-up">
+                    <span class="jc-ripple" aria-hidden="true"></span>
+                    <div class="jc-dest-icon"><i class="fas fa-location-dot"></i></div>
+                    <h3>Visit Us Here</h3>
+                    <address>
+                        302, Pollachi Main Road,<br>
+                        Opposite FIMS Hospital,<br>
+                        Near HDFC Bank,<br>
+                        Sundarapuram, Coimbatore – 641024
+                    </address>
+                    <div>
+                        <span class="jc-reached-msg" id="jcReachedMsg">
+                            <i class="fas fa-check-circle"></i>
+                            You've Reached Dr. Ramya's Multispeciality Dental Clinic.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- ============================================================
+         END JOURNEY CONTAINER
+         ============================================================ -->
+
+    <svg class="jc-wave top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" style="position:relative; margin-top:-2px;">
+        <path fill="#F7FBFF" d="M0,40 C240,90 480,0 720,20 C960,40 1200,90 1440,30 L1440,100 L0,100 Z"></path>
+    </svg>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section py-5">
+        <div class="jc-bg" aria-hidden="true">
+            <div class="jc-blob p2" style="width:260px;height:260px;top:-60px;left:-80px;"></div>
+            <span class="jc-dot" style="width:8px;height:8px;top:22%;right:14%;background:var(--jc-secondary);animation:jcFloatA 9s ease-in-out infinite;"></span>
+            <span class="jc-dot" style="width:6px;height:6px;top:65%;left:10%;background:var(--jc-accent);animation:jcFloatB 11s ease-in-out infinite;"></span>
+        </div>
+        <div class="container position-relative">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="zoom-up" data-aos-duration="1000">
+                    <div class="glass-form-card">
+                        <div class="section-heading text-center mb-4">
+                            <span class="jc-kicker d-inline-flex mx-auto">Say Hello</span>
+                            <h2>Send Us a Message</h2>
+                            <div class="heading-line mx-auto"></div>
+                        </div>
+
+                        <form id="contactForm" class="glass-contact-form" novalidate>
+                            <div class="row g-4">
+                                <div class="col-md-6 fl-group">
+                                    <div class="input-icon-group">
+                                        <input type="text" class="form-control" id="contactName" placeholder=" " required minlength="2">
+                                        <label for="contactName">Full Name</label>
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                </div>
+
+                                <div class="col-md-6 fl-group">
+                                    <div class="input-icon-group">
+                                        <input type="email" class="form-control" id="contactEmail" placeholder=" " required>
+                                        <label for="contactEmail">Email Address</label>
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+
+                                <div class="col-md-6 fl-group">
+                                    <div class="input-icon-group">
+                                        <input type="tel" class="form-control" id="contactMobile" placeholder=" " required pattern="[0-9+\-\s]{10,15}">
+                                        <label for="contactMobile">Mobile Number</label>
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter a valid mobile number.</div>
+                                </div>
+
+                                <div class="col-md-6 fl-group">
+                                    <div class="input-icon-group">
+                                        <input type="text" class="form-control" id="contactSubject" placeholder=" " required minlength="3">
+                                        <label for="contactSubject">Subject</label>
+                                        <i class="fas fa-tag"></i>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter a subject.</div>
+                                </div>
+
+                                <div class="col-12 fl-group">
+                                    <div class="input-icon-group input-icon-group-textarea">
+                                        <textarea class="form-control" id="contactMessage" rows="5" placeholder=" " required minlength="10"></textarea>
+                                        <label for="contactMessage">Message</label>
+                                        <i class="fas fa-comment-dots"></i>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter your message (at least 10 characters).</div>
+                                </div>
+
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg send-message-btn" id="jcSendBtn">
+                                        <i class="fas fa-paper-plane"></i> <span class="jc-btn-label">Send Message</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Visit Us Section -->
+    <section class="why-choose-us py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5" data-aos="fade-up">
+                <span class="jc-kicker d-inline-flex mx-auto">Advantages</span>
+                <h2>Why Visit Us</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-face-smile"></i>
+                        </div>
+                        <h4 class="why-card-title">Patient Friendly Environment</h4>
+                        <p class="why-card-text">A warm, welcoming clinic atmosphere designed for patients of every age.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h4 class="why-card-title">Modern Equipment</h4>
+                        <p class="why-card-text">Advanced dental technology for accurate, comfortable and efficient care.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4 class="why-card-title">Experienced Dentist</h4>
+                        <p class="why-card-text">Years of clinical expertise across a wide range of dental treatments.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h4 class="why-card-title">Sterile Clinic</h4>
+                        <p class="why-card-text">Strict sterilization protocols maintained across every treatment room.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h4 class="why-card-title">Comfortable Treatment</h4>
+                        <p class="why-card-text">A calm, relaxing experience designed to ease dental anxiety.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="why-card">
+                        <div class="why-card-icon">
+                            <i class="fas fa-map-location-dot"></i>
+                        </div>
+                        <h4 class="why-card-title">Convenient Location</h4>
+                        <p class="why-card-text">Easy to reach in Sundarapuram, Coimbatore, with nearby landmarks close by.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Notice Section -->
+    <section class="emergency-section py-5">
+        <div class="container position-relative">
+            <div class="emergency-card" data-aos="zoom-up">
+                <div class="emergency-icon">
+                    <i class="fas fa-kit-medical"></i>
+                </div>
+                <h3 class="emergency-title">Need Immediate Dental Care?</h3>
+                <p class="emergency-text">Book your appointment today and our team will assist you during clinic working hours.</p>
+                <a href="Appointment.html" class="btn btn-primary">
+    Book Appointment
+</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Dr. Ramya's Dental Clinic</h5>
+                    <p class="small">Premium dental care with modern technology and compassionate approach.</p>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="Treatments.html">Treatments</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Treatments</h5>
+                    <ul class="footer-links">
+                        <li><a href="Treatments.html#treatments">Dental Implants</a></li>
+                        <li><a href="Treatments.html#treatments">Root Canal</a></li>
+                        <li><a href="Treatments.html#treatments">Smile Designing</a></li>
+                        <li><a href="Treatments.html#treatments">Orthodontics</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Hours</h5>
+                    <p class="small">
+                        Monday – Sunday<br>
+                        10:00 AM – 8:30 PM
+                    </p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="footer-bottom text-center">
+                <p class="small mb-0">&copy; 2026 Dr. Ramya&#39;s Multispeciality Dental Clinic. All rights reserved.</p>
+                <p class="small mb-0 mt-2">Designed by <a href="#" class="footer-credit-link">Web2Hub Technologies</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Appointment Button -->
+    <a href="Appointment.html" class="floating-appointment-btn">
+        <i class="fas fa-calendar-check"></i>
+        <span>Book Now</span>
+    </a>
+
+    <!-- Appointment Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Book an Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Treatment</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a treatment...</option>
+                                <option value="general">General Dentistry</option>
+                                <option value="root-canal">Root Canal Treatment</option>
+                                <option value="implants">Dental Implants</option>
+                                <option value="whitening">Teeth Whitening</option>
+                                <option value="smile-design">Smile Designing</option>
+                                <option value="crowns">Dental Crowns &amp; Bridges</option>
+                                <option value="extraction">Tooth Extraction</option>
+                                <option value="pediatric">Pediatric Dentistry</option>
+                                <option value="gum-care">Gum Care</option>
+                                <option value="cleaning">Dental Cleaning &amp; Scaling</option>
+                                <option value="dentures">Dentures</option>
+                                <option value="cosmetic">Cosmetic Dentistry</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" rows="3" placeholder="Tell us about your dental needs..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="assets/js/Contact.js"></script>
+
+    <!-- ============================================================
+         JOURNEY PIN + FORM INTERACTIONS
+         ============================================================ -->
+    <script>
+    (function () {
+        "use strict";
+
+        var journey = document.getElementById("jcJourney");
+        var pathLayer = document.getElementById("jcPathLayer");
+        var pin = document.getElementById("jcPin");
+        var destCard = document.getElementById("jcDestCard");
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!journey || !pathLayer || !pin) { return; }
+
+        var checkpointEls = Array.prototype.slice.call(document.querySelectorAll(".jc-checkpoint"));
+        var checkpointActive = checkpointEls.map(function () { return false; });
+        var samples = [];      // flattened sampled points along the whole smooth path
+        var segmentStart = []; // sample-array index where each checkpoint's segment begins
+        var journeyTop = 0;
+        var journeyHeight = 0;
+        var ticking = false;
+
+        function cubicPoint(p0, c1, c2, p1, t) {
+            var mt = 1 - t;
+            var x = mt * mt * mt * p0.x + 3 * mt * mt * t * c1.x + 3 * mt * t * t * c2.x + t * t * t * p1.x;
+            var y = mt * mt * mt * p0.y + 3 * mt * mt * t * c1.y + 3 * mt * t * t * c2.y + t * t * t * p1.y;
+            return { x: x, y: y };
+        }
+
+        function buildGeometry() {
+            var rect = journey.getBoundingClientRect();
+            var off = { top: rect.top + window.scrollY, left: rect.left + window.scrollX, width: rect.width };
+            journeyTop = off.top;
+
+            var points = checkpointEls.map(function (el, i) {
+                var r = el.getBoundingClientRect();
+                var x = r.left + window.scrollX - off.left + r.width / 2;
+                var y = r.top + window.scrollY - off.top + (i === 0 ? 24 : r.height / 2);
+                return { x: x, y: y };
+            });
+
+            var startPoint = { x: off.width / 2, y: Math.max(0, points[0].y - 90) };
+            var allPoints = [startPoint].concat(points);
+
+            samples = [];
+            segmentStart = [0];
+
+            var d = "M " + allPoints[0].x.toFixed(1) + "," + allPoints[0].y.toFixed(1) + " ";
+            for (var i = 0; i < allPoints.length - 1; i++) {
+                var p0 = allPoints[i], p1 = allPoints[i + 1];
+                var dy = p1.y - p0.y;
+                var dir = i % 2 === 0 ? 1 : -1;
+                var c1 = { x: p0.x + dir * 90, y: p0.y + dy * 0.33 };
+                var c2 = { x: p1.x - dir * 90, y: p0.y + dy * 0.66 };
+
+                d += "C " + c1.x.toFixed(1) + "," + c1.y.toFixed(1) + " " +
+                            c2.x.toFixed(1) + "," + c2.y.toFixed(1) + " " +
+                            p1.x.toFixed(1) + "," + p1.y.toFixed(1) + " ";
+
+                var steps = 36;
+                for (var s = 1; s <= steps; s++) {
+                    samples.push(cubicPoint(p0, c1, c2, p1, s / steps));
+                }
+                segmentStart.push(samples.length - 1);
+            }
+
+            var totalHeight = allPoints[allPoints.length - 1].y + 120;
+            journeyHeight = totalHeight;
+            journey.style.minHeight = totalHeight + "px";
+            pathLayer.setAttribute("viewBox", "0 0 " + off.width + " " + totalHeight);
+            pathLayer.setAttribute("width", off.width);
+            pathLayer.setAttribute("height", totalHeight);
+
+            var existingPath = pathLayer.querySelector("path");
+            if (existingPath) { existingPath.remove(); }
+            var pathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            pathEl.setAttribute("d", d);
+            pathLayer.appendChild(pathEl);
+
+            updatePinFromScroll();
+        }
+
+        function setPinPosition(pt) {
+            pin.style.left = pt.x + "px";
+            pin.style.top = pt.y + "px";
+        }
+
+        // Maps the current scroll position to a 0..1 progress value across the journey,
+        // then places the pin directly on the sampled curve at that progress —
+        // scrolling up or down moves the pin forward or backward in real time.
+        function updatePinFromScroll() {
+            ticking = false;
+            if (!samples.length) { return; }
+
+            var viewportH = window.innerHeight;
+            var rangeStart = journeyTop - viewportH * 0.65;
+            var rangeEnd = journeyTop + journeyHeight - viewportH * 0.35;
+            var raw = (window.scrollY - rangeStart) / Math.max(1, (rangeEnd - rangeStart));
+            var progress = Math.max(0, Math.min(1, raw));
+
+            var idx = Math.round(progress * (samples.length - 1));
+            if (samples[idx]) { setPinPosition(samples[idx]); }
+
+            for (var i = 0; i < checkpointEls.length; i++) {
+                var thresholdIdx = segmentStart[i + 1] !== undefined ? segmentStart[i + 1] : samples.length - 1;
+                var thresholdProgress = thresholdIdx / (samples.length - 1);
+                var shouldBeActive = progress >= thresholdProgress - 0.015;
+
+                if (shouldBeActive !== checkpointActive[i]) {
+                    checkpointActive[i] = shouldBeActive;
+                    var el = checkpointEls[i];
+                    el.classList.toggle("jc-active", shouldBeActive);
+                    if (shouldBeActive) {
+                        el.classList.add("jc-pulse");
+                        (function (target) {
+                            setTimeout(function () { target.classList.remove("jc-pulse"); }, 900);
+                        })(el);
+                    }
+                    if (el.getAttribute("data-jc-checkpoint") === "address" && destCard) {
+                        destCard.classList.toggle("jc-reached", shouldBeActive);
+                    }
+                }
+            }
+        }
+
+        function onScroll() {
+            if (reduceMotion) { updatePinFromScroll(); return; }
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updatePinFromScroll);
+            }
+        }
+
+        var resizeTimer;
+        window.addEventListener("resize", function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(buildGeometry, 200);
+        });
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("load", buildGeometry);
+        buildGeometry();
+        setTimeout(buildGeometry, 500);
+
+        // ---------- Reusable ripple click effect for premium buttons ----------
+        function attachRipple(selector) {
+            var els = document.querySelectorAll(selector);
+            els.forEach(function (el) {
+                el.addEventListener("click", function (e) {
+                    var rect = el.getBoundingClientRect();
+                    var size = Math.max(rect.width, rect.height) * 1.6;
+                    var ripple = document.createElement("span");
+                    ripple.className = "jc-click-ripple";
+                    ripple.style.width = ripple.style.height = size + "px";
+                    ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+                    ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+                    el.appendChild(ripple);
+                    setTimeout(function () { ripple.remove(); }, 650);
+                });
+            });
+        }
+        attachRipple(".jc-directions-btn, .send-message-btn, .emergency-card .btn-primary");
+
+        // ---------- Contact form: lightweight validation + success animation ----------
+        var contactForm = document.getElementById("contactForm");
+        var sendBtn = document.getElementById("jcSendBtn");
+        if (contactForm && sendBtn) {
+            var btnLabel = sendBtn.querySelector(".jc-btn-label");
+            var btnIcon = sendBtn.querySelector("i");
+            contactForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                if (!contactForm.checkValidity()) {
+                    contactForm.classList.add("was-validated");
+                    return;
+                }
+                sendBtn.disabled = true;
+                sendBtn.classList.add("jc-sent");
+                if (btnIcon) { btnIcon.className = "fas fa-check"; }
+                if (btnLabel) { btnLabel.textContent = "Message Sent!"; }
+                setTimeout(function () {
+                    contactForm.reset();
+                    contactForm.classList.remove("was-validated");
+                    sendBtn.disabled = false;
+                    sendBtn.classList.remove("jc-sent");
+                    if (btnIcon) { btnIcon.className = "fas fa-paper-plane"; }
+                    if (btnLabel) { btnLabel.textContent = "Send Message"; }
+                }, 2800);
+            });
+        }
+    })();
+    </script>
+</body>
+</html>

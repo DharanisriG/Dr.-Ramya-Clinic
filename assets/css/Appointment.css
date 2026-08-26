@@ -1,0 +1,665 @@
+/* ===========================================
+   APPOINTMENT PAGE STYLES
+   Extends assets/css/style.css design system.
+   Uses the same CSS variables, shadows, radius
+   and typography defined in style.css.
+   =========================================== */
+
+/* ===========================================
+   PAGE HERO (Appointment / breadcrumb banner)
+   =========================================== */
+
+.page-hero {
+    min-height: 320px;
+    height: 320px;
+    padding-top: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-hero .hero-background,
+.page-hero .hero-overlay {
+    display: none;
+}
+
+.page-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    z-index: -2;
+}
+
+.page-hero-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 2px, transparent 2px),
+        radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+    background-size: 42px 42px;
+    background-position: 0 0, 21px 21px;
+    opacity: 0.9;
+}
+
+.page-hero .floating-icon {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.page-hero-content {
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.page-hero-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.8px;
+    margin-bottom: 1rem;
+}
+
+.page-hero-subtitle {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 620px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.8;
+}
+
+.page-hero .breadcrumb-custom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.page-hero .breadcrumb-custom a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.page-hero .breadcrumb-custom a:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.page-hero .breadcrumb-custom i {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.page-hero .breadcrumb-custom span {
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* ===========================================
+   NAVBAR - CURRENT PAGE INDICATOR
+   =========================================== */
+
+.btn-appointment.active {
+    background: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 4px 15px rgba(0, 94, 184, 0.4);
+}
+
+.btn-appointment.active:hover {
+    background: var(--accent-teal);
+}
+
+/* ===========================================
+   APPOINTMENT FORM SECTION (Glassmorphism)
+   =========================================== */
+
+.appointment-form-section {
+    position: relative;
+    background: linear-gradient(135deg, var(--bg-light), #e8f4f8);
+    overflow: hidden;
+}
+
+.appointment-form-section .floating-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.08), rgba(0, 184, 169, 0.08));
+    animation: float 6s ease-in-out infinite;
+    z-index: 0;
+}
+
+.shape-one {
+    width: 220px;
+    height: 220px;
+    top: -60px;
+    left: -60px;
+    animation-delay: 0s;
+}
+
+.shape-two {
+    width: 160px;
+    height: 160px;
+    bottom: -40px;
+    right: -40px;
+    animation-delay: 1.5s;
+}
+
+.glass-form-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1.8rem;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 20px 50px rgba(0, 94, 184, 0.14);
+    position: relative;
+    z-index: 1;
+}
+
+.input-icon-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-group{
+    position: relative;
+}
+
+.input-icon-group i{
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #00b8b8;
+    font-size: 16px;
+    z-index: 2;
+}
+
+.input-icon-group input,
+.input-icon-group select,
+.input-icon-group textarea{
+    padding-left: 48px;
+}
+
+.input-icon-group-textarea i {
+    top: 1.2rem;
+    transform: none;
+}
+
+.glass-contact-form .form-control {
+    width: 100%;
+    padding: 0.9rem 1.2rem 0.9rem 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.glass-contact-form select.form-control.form-select-icon {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23005EB8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.2rem center;
+    padding-right: 2.5rem;
+}
+
+.glass-contact-form textarea.form-control {
+    border-radius: 1.4rem;
+    resize: vertical;
+}
+
+.glass-contact-form .form-control:focus {
+    background: var(--white);
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 0.2rem rgba(0, 184, 169, 0.15);
+    outline: none;
+}
+
+.glass-contact-form .form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.glass-contact-form .form-control.is-valid {
+    border-color: var(--accent-teal);
+}
+
+.glass-contact-form .invalid-feedback {
+    display: none;
+    padding-left: 1.2rem;
+    font-size: 0.82rem;
+    color: #dc3545;
+    margin-top: 0.4rem;
+}
+
+.glass-contact-form .form-control.is-invalid ~ .invalid-feedback,
+.glass-contact-form .invalid-feedback.show {
+    display: block;
+}
+
+.glass-contact-form .form-label {
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 0.6rem;
+    font-size: 0.92rem;
+}
+
+.send-message-btn {
+    padding: 0.95rem 3rem;
+    font-size: 1.05rem;
+}
+
+.btn-outline-clear {
+    background: transparent;
+    border: 2px solid var(--light-gray);
+    color: var(--gray-text);
+    font-weight: 600;
+    padding: 0.9rem 2.4rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.btn-outline-clear:hover {
+    background: var(--dark-text);
+    border-color: var(--dark-text);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+/* ===========================================
+   CLINIC INFORMATION CARDS
+   =========================================== */
+
+.contact-info-section {
+    background: var(--white);
+}
+
+.info-card {
+    background: var(--white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 2.2rem 1.6rem;
+    text-align: center;
+    height: 100%;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.info-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-10px);
+    border-color: var(--accent-teal);
+}
+
+.info-card-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1.4rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    box-shadow: 0 8px 22px rgba(0, 94, 184, 0.3);
+    transition: var(--transition);
+}
+
+.info-card:hover .info-card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.info-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.8rem;
+}
+
+.info-card-text {
+    font-size: 0.92rem;
+    color: var(--gray-text);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===========================================
+   APPOINTMENT PROCESS TIMELINE
+   =========================================== */
+
+.process-section {
+    background: linear-gradient(135deg, var(--bg-light), var(--white));
+    overflow: hidden;
+}
+
+.process-timeline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.process-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 160px;
+    position: relative;
+}
+
+.process-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    box-shadow: 0 10px 26px rgba(0, 94, 184, 0.3);
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.process-step:hover .process-icon {
+    transform: scale(1.1) translateY(-4px);
+    box-shadow: 0 14px 34px rgba(0, 94, 184, 0.4);
+}
+
+.process-number {
+    position: absolute;
+    top: -6px;
+    right: 24px;
+    width: 26px;
+    height: 26px;
+    background: var(--white);
+    color: var(--primary-blue);
+    border: 2px solid var(--accent-teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    z-index: 3;
+}
+
+.process-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    line-height: 1.4;
+}
+
+.process-connector {
+    flex: 1;
+    min-width: 30px;
+    max-width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+    border-radius: 2px;
+    margin-top: 39px;
+    opacity: 0.4;
+}
+
+/* ===========================================
+   FAQ ACCORDION
+   =========================================== */
+
+.faq-section {
+    background: var(--white);
+}
+
+.faq-accordion .accordion-item {
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--border-radius) !important;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.faq-accordion .accordion-item:hover {
+    border-color: var(--accent-teal);
+}
+
+.faq-accordion .accordion-item:last-child {
+    margin-bottom: 0;
+}
+
+.faq-accordion .accordion-button {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--dark-text);
+    padding: 1.4rem 1.8rem;
+    background: var(--white);
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    color: var(--white);
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:focus {
+    box-shadow: none;
+    border-color: var(--light-gray);
+}
+
+.faq-accordion .accordion-button::after {
+    filter: none;
+    transition: var(--transition);
+}
+
+.faq-accordion .accordion-button:not(.collapsed)::after {
+    filter: brightness(0) invert(1);
+}
+
+.faq-accordion .accordion-body {
+    padding: 1.5rem 1.8rem;
+    font-size: 0.98rem;
+    color: var(--gray-text);
+    line-height: 1.8;
+    background: var(--bg-light);
+}
+
+/* ===========================================
+   SUCCESS POPUP
+   =========================================== */
+
+.success-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(31, 41, 55, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.success-popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-popup-card {
+    background: var(--white);
+    border-radius: 1.8rem;
+    padding: 3rem 2.5rem;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.35s ease;
+}
+
+.success-popup-overlay.show .success-popup-card {
+    transform: translateY(0) scale(1);
+}
+
+.success-popup-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: transparent;
+    border: none;
+    color: var(--gray-text);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.success-popup-close:hover {
+    color: var(--dark-text);
+}
+
+.success-popup-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    box-shadow: 0 10px 26px rgba(0, 94, 184, 0.3);
+}
+
+.success-popup-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.8rem;
+}
+
+.success-popup-text {
+    font-size: 0.98rem;
+    color: var(--gray-text);
+    line-height: 1.7;
+    margin-bottom: 1.8rem;
+}
+
+.success-popup-btn {
+    padding: 0.8rem 2.4rem;
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN
+   =========================================== */
+
+@media (max-width: 992px) {
+    .process-timeline {
+        justify-content: center;
+    }
+
+    .process-connector {
+        display: none;
+    }
+
+    .process-step {
+        width: 45%;
+        margin-bottom: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-hero {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    .page-hero-title {
+        font-size: 1.9rem;
+    }
+
+    .page-hero-subtitle {
+        font-size: 0.92rem;
+    }
+
+    .breadcrumb-custom {
+        font-size: 0.85rem;
+    }
+
+    .glass-form-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .send-message-btn,
+    .btn-outline-clear {
+        width: 100%;
+        padding: 0.9rem 1.5rem;
+    }
+
+    .faq-accordion .accordion-button {
+        font-size: 0.95rem;
+        padding: 1.2rem 1.4rem;
+    }
+
+    .faq-accordion .accordion-body {
+        padding: 1.2rem 1.4rem;
+        font-size: 0.92rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-hero {
+        height: 340px;
+        min-height: 340px;
+    }
+
+    .page-hero-title {
+        font-size: 1.5rem;
+    }
+
+    .info-card {
+        padding: 1.8rem 1.2rem;
+    }
+
+    .process-step {
+        width: 100%;
+    }
+
+    .process-icon {
+        width: 68px;
+        height: 68px;
+        font-size: 1.6rem;
+    }
+
+    .success-popup-card {
+        padding: 2.2rem 1.6rem;
+    }
+}
